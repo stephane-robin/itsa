@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Könnten Sie mir bitte kurz weiterhelfen?",
+    "francais": "Pourriez-vous m'aider un instant, s'il vous plaît ?"
+  },
+  {
+    "id": 2,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Entschuldigen Sie die Störung, ich habe eine kurze Frage.",
+    "francais": "Excusez-moi de vous déranger, j'ai une petite question."
+  },
+  {
+    "id": 3,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Es tut mir leid, das habe ich akustisch nicht verstanden.",
+    "francais": "Je suis désolé, je n'ai pas bien entendu (acoustiquement)."
+  },
+  {
+    "id": 4,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Könnten Sie das bitte etwas langsamer wiederholen?",
+    "francais": "Pourriez-vous répéter cela un peu plus lentement, s'il vous plaît ?"
+  },
+  {
+    "id": 5,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Vielen Dank für Ihre Mühe und Ihre Geduld.",
+    "francais": "Merci beaucoup pour votre aide et votre patience."
+  },
+  {
+    "id": 6,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Kein Problem, das kann jedem mal passieren.",
+    "francais": "Pas de problème, ça peut arriver à tout le monde."
+  },
+  {
+    "id": 7,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Darf ich Sie etwas Persönliches fragen?",
+    "francais": "Puis-je vous demander quelque chose de personnel ?"
+  },
+  {
+    "id": 8,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Ich bin noch dabei, mein Deutsch zu verbessern.",
+    "francais": "Je suis encore en train d'améliorer mon allemand."
+  },
+  {
+    "id": 9,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Hätten Sie einen Moment Zeit, um darüber zu sprechen?",
+    "francais": "Auriez-vous un moment pour en parler ?"
+  },
+  {
+    "id": 10,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Das ist wirklich sehr nett von Ihnen.",
+    "francais": "C'est vraiment très gentil de votre part."
+  },
+  {
+    "id": 11,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Ich wünsche Ihnen noch einen angenehmen Resttag.",
+    "francais": "Je vous souhaite une agréable fin de journée."
+  },
+  {
+    "id": 12,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Sagen Sie mir einfach Bescheid, wenn Sie etwas brauchen.",
+    "francais": "Faites-moi simplement signe si vous avez besoin de quelque chose."
+  },
+  {
+    "id": 13,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Wie heißt das genau auf Deutsch?",
+    "francais": "Comment cela s'appelle-t-il exactement en allemand ?"
+  },
+  {
+    "id": 14,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Es ist mir eine Freude, Sie kennenzulernen.",
+    "francais": "C'est un plaisir de faire votre connaissance."
+  },
+  {
+    "id": 15,
+    "categorie": "Vie quotidienne & Politesse",
+    "allemand": "Mach dir keinen Kopf, wir finden eine Lösung.",
+    "francais": "Ne t'en fais pas, on va trouver une solution."
+  },
+  {
+    "id": 16,
+    "categorie": "Transports & Orientation",
+    "allemand": "Fährt dieser Zug direkt nach München oder muss ich umsteigen?",
+    "francais": "Ce train va-t-il directement à Munich ou dois-je changer ?"
+  },
+  {
+    "id": 17,
+    "categorie": "Transports & Orientation",
+    "allemand": "Auf welchem Gleis fährt der nächste Regionalzug ab?",
+    "francais": "De quel quai part le prochain train régional ?"
+  },
+  {
+    "id": 18,
+    "categorie": "Transports & Orientation",
+    "allemand": "Wissen Sie zufällig, ob die U-Bahn heute Verspätung hat?",
+    "francais": "Savez-vous par hasard si le métro a du retard aujourd'hui ?"
+  },
+  {
+    "id": 19,
+    "categorie": "Transports & Orientation",
+    "allemand": "Können Sie mir zeigen, wo ich hier eine Fahrkarte kaufen kann?",
+    "francais": "Pouvez-vous me montrer où je peux acheter un billet ici ?"
+  },
+  {
+    "id": 20,
+    "categorie": "Transports & Orientation",
+    "allemand": "Muss ich dieses Ticket noch irgendwo entwerten?",
+    "francais": "Dois-je encore composter ce billet quelque part ?"
+  },
+  {
+    "id": 21,
+    "categorie": "Transports & Orientation",
+    "allemand": "An welcher Haltestelle muss ich für das Museum aussteigen?",
+    "francais": "À quel arrêt dois-je descendre pour le musée ?"
+  },
+  {
+    "id": 22,
+    "categorie": "Transports & Orientation",
+    "allemand": "Wie lange dauert die Fahrt bis zum Hauptbahnhof ungefähr?",
+    "francais": "Combien de temps dure environ le trajet jusqu'à la gare centrale ?"
+  },
+  {
+    "id": 23,
+    "categorie": "Transports & Orientation",
+    "allemand": "Ist dieser Platz noch frei oder hat hier jemand reserviert?",
+    "francais": "Cette place est-elle encore libre ou quelqu'un l'a-t-il réservée ?"
+  },
+  {
+    "id": 24,
+    "categorie": "Transports & Orientation",
+    "allemand": "Ich habe meinen Anschlusszug wegen der Verspätung verpasst.",
+    "francais": "J'ai raté ma correspondance à cause du retard."
+  },
+  {
+    "id": 25,
+    "categorie": "Transports & Orientation",
+    "allemand": "Gibt es hier in der Nähe eine Tankstelle?",
+    "francais": "Y a-t-il une station-service près d'ici ?"
+  },
+  {
+    "id": 26,
+    "categorie": "Transports & Orientation",
+    "allemand": "Wenn ich zu Fuß gehe, wie weit ist es bis ins Zentrum?",
+    "francais": "Si j'y vais à pied, à quelle distance est le centre-ville ?"
+  },
+  {
+    "id": 27,
+    "categorie": "Transports & Orientation",
+    "allemand": "Könnten Sie mir das bitte kurz auf der Karte zeigen?",
+    "francais": "Pourriez-vous me montrer cela brièvement sur la carte, s'il vous plaît ?"
+  },
+  {
+    "id": 28,
+    "categorie": "Transports & Orientation",
+    "allemand": "Gehen Sie hier geradeaus und biegen Sie an der zweiten Ampel links ab.",
+    "francais": "Allez tout droit ici et tournez à gauche au deuxième feu."
+  },
+  {
+    "id": 29,
+    "categorie": "Transports & Orientation",
+    "allemand": "Wo kann ich mein Auto hier kostenlos parken?",
+    "francais": "Où puis-je garer ma voiture gratuitement ici ?"
+  },
+  {
+    "id": 30,
+    "categorie": "Transports & Orientation",
+    "allemand": "Fährt nachts auch ein Bus zurück in diesen Stadtteil?",
+    "francais": "Y a-t-il aussi un bus de nuit qui retourne dans ce quartier ?"
+  },
+  {
+    "id": 31,
+    "categorie": "Restaurant & Café",
+    "allemand": "Haben Sie noch einen Tisch für zwei Personen frei?",
+    "francais": "Avez-vous encore une table libre pour deux personnes ?"
+  },
+  {
+    "id": 32,
+    "categorie": "Restaurant & Café",
+    "allemand": "Wir haben leider nicht reserviert, ist das trotzdem möglich?",
+    "francais": "Nous n'avons malheureusement pas réservé, est-ce quand même possible ?"
+  },
+  {
+    "id": 33,
+    "categorie": "Restaurant & Café",
+    "allemand": "Könnten wir bitte die Speisekarte haben?",
+    "francais": "Pourrions-nous avoir la carte, s'il vous plaît ?"
+  },
+  {
+    "id": 34,
+    "categorie": "Restaurant & Café",
+    "allemand": "Was können Sie uns heute besonders empfehlen?",
+    "francais": "Que pouvez-vous nous recommander particulièrement aujourd'hui ?"
+  },
+  {
+    "id": 35,
+    "categorie": "Restaurant & Café",
+    "allemand": "Gibt es dieses Gericht auch als vegetarische Option?",
+    "francais": "Ce plat existe-t-il aussi en version végétarienne ?"
+  },
+  {
+    "id": 36,
+    "categorie": "Restaurant & Café",
+    "allemand": "Ich hätte gerne ein großes Glas Leitungswasser dazu.",
+    "francais": "J'aimerais un grand verre d'eau du robinet avec ça."
+  },
+  {
+    "id": 37,
+    "categorie": "Restaurant & Café",
+    "allemand": "Es tut mir leid, aber ich habe eine Allergie gegen Nüsse.",
+    "francais": "Je suis désolé, mais j'ai une allergie aux noix."
+  },
+  {
+    "id": 38,
+    "categorie": "Restaurant & Café",
+    "allemand": "Könnten wir vielleicht noch einen Moment warten, bevor wir bestellen?",
+    "francais": "Pourrions-nous attendre encore un instant avant de commander ?"
+  },
+  {
+    "id": 39,
+    "categorie": "Restaurant & Café",
+    "allemand": "Das Essen hat wirklich hervorragend geschmeckt.",
+    "francais": "Le repas était vraiment délicieux."
+  },
+  {
+    "id": 40,
+    "categorie": "Restaurant & Café",
+    "allemand": "Entschuldigung, wir würden gerne bezahlen.",
+    "francais": "Excusez-moi, nous aimerions payer."
+  },
+  {
+    "id": 41,
+    "categorie": "Restaurant & Café",
+    "allemand": "Wir möchten bitte getrennt zahlen.",
+    "francais": "Nous souhaitons payer séparément, s'il vous plaît."
+  },
+  {
+    "id": 42,
+    "categorie": "Restaurant & Café",
+    "allemand": "Stimmt so, behalten Sie den Rest bitte.",
+    "francais": "C'est bon comme ça, gardez la monnaie s'il vous plaît."
+  },
+  {
+    "id": 43,
+    "categorie": "Restaurant & Café",
+    "allemand": "Kann man hier mit Karte bezahlen oder nur bar?",
+    "francais": "Peut-on payer par carte ici ou uniquement en espèces ?"
+  },
+  {
+    "id": 44,
+    "categorie": "Restaurant & Café",
+    "allemand": "Könnten Sie mir den Rest bitte zum Mitnehmen einpacken?",
+    "francais": "Pourriez-vous m'emballer le reste à emporter, s'il vous plaît ?"
+  },
+  {
+    "id": 45,
+    "categorie": "Restaurant & Café",
+    "allemand": "Ein Kaffee zum Mitnehmen mit Hafermilch, bitte.",
+    "francais": "Un café à emporter avec du lait d'avoine, s'il vous plaît."
+  },
+  {
+    "id": 46,
+    "categorie": "Courses & Magasins",
+    "allemand": "Ich schaue mich erst einmal nur um, danke.",
+    "francais": "Je regarde juste pour l'instant, merci."
+  },
+  {
+    "id": 47,
+    "categorie": "Courses & Magasins",
+    "allemand": "Haben Sie diesen Pullover vielleicht noch eine Nummer größer?",
+    "francais": "Avez-vous ce pull une taille au-dessus par hasard ?"
+  },
+  {
+    "id": 48,
+    "categorie": "Courses & Magasins",
+    "allemand": "Wo finde ich hier die Umkleidekabinen?",
+    "francais": "Où puis-je trouver les cabines d'essayage ici ?"
+  },
+  {
+    "id": 49,
+    "categorie": "Courses & Magasins",
+    "allemand": "Können Sie im Lager nachsehen, ob das noch vorrätig ist?",
+    "francais": "Pouvez-vous vérifier en réserve si c'est encore en stock ?"
+  },
+  {
+    "id": 50,
+    "categorie": "Courses & Magasins",
+    "allemand": "Wie lange habe ich Zeit, um das umzutauschen?",
+    "francais": "Combien de temps ai-je pour échanger cet article ?"
+  },
+  {
+    "id": 51,
+    "categorie": "Courses & Magasins",
+    "allemand": "Ich bräuchte bitte eine Quittung für die Steuer.",
+    "francais": "J'aurais besoin d'un reçu pour les impôts, s'il vous plaît."
+  },
+  {
+    "id": 52,
+    "categorie": "Courses & Magasins",
+    "allemand": "Haben Sie eine Tüte? Ich habe meinen Beutel vergessen.",
+    "francais": "Avez-vous un sac ? J'ai oublié mon cabas."
+  },
+  {
+    "id": 53,
+    "categorie": "Courses & Magasins",
+    "allemand": "Wo stehen hier die Pfandflaschen-Automaten?",
+    "francais": "Où se trouvent les machines pour les bouteilles consignées ici ?"
+  },
+  {
+    "id": 54,
+    "categorie": "Courses & Magasins",
+    "allemand": "Ist dieses Produkt im Angebot oder ist das der normale Preis?",
+    "francais": "Ce produit est-il en promotion ou est-ce le prix normal ?"
+  },
+  {
+    "id": 55,
+    "categorie": "Courses & Magasins",
+    "allemand": "Könnten Sie das bitte als Geschenk einpacken?",
+    "francais": "Pourriez-vous emballer cela comme un cadeau, s'il vous plaît ?"
+  },
+  {
+    "id": 56,
+    "categorie": "Courses & Magasins",
+    "allemand": "Entschuldigung, an der Kasse wurde der falsche Preis berechnet.",
+    "francais": "Excusez-moi, le mauvais prix a été facturé en caisse."
+  },
+  {
+    "id": 57,
+    "categorie": "Courses & Magasins",
+    "allemand": "Haben Sie sonntags geöffnet oder ist das Geschäft geschlossen?",
+    "francais": "Êtes-vous ouverts le dimanche ou le magasin est-il fermé ?"
+  },
+  {
+    "id": 58,
+    "categorie": "Courses & Magasins",
+    "allemand": "Können Sie mir einen fünfzig Euro Schein wechseln?",
+    "francais": "Pouvez-vous me faire la monnaie sur un billet de cinquante euros ?"
+  },
+  {
+    "id": 59,
+    "categorie": "Courses & Magasins",
+    "allemand": "Ich möchte dieses Paket hier abgeben.",
+    "francais": "Je voudrais déposer ce colis ici."
+  },
+  {
+    "id": 60,
+    "categorie": "Courses & Magasins",
+    "allemand": "Wie viel wiegt das insgesamt?",
+    "francais": "Combien cela pèse-t-il au total ?"
+  },
+  {
+    "id": 61,
+    "categorie": "Logement & Administration",
+    "allemand": "Ich habe einen Termin zur Anmeldung meines Wohnsitzes.",
+    "francais": "J'ai un rendez-vous pour enregistrer mon domicile."
+  },
+  {
+    "id": 62,
+    "categorie": "Logement & Administration",
+    "allemand": "Welche Unterlagen muss ich dafür genau mitbringen?",
+    "francais": "Quels documents dois-je exactement apporter pour cela ?"
+  },
+  {
+    "id": 63,
+    "categorie": "Logement & Administration",
+    "allemand": "Könnten Sie mir das Formular bitte noch einmal erklären?",
+    "francais": "Pourriez-vous m'expliquer ce formulaire une fois de plus, s'il vous plaît ?"
+  },
+  {
+    "id": 64,
+    "categorie": "Logement & Administration",
+    "allemand": "Die Heizung in meinem Wohnzimmer funktioniert seit gestern nicht mehr.",
+    "francais": "Le chauffage dans mon salon ne fonctionne plus depuis hier."
+  },
+  {
+    "id": 65,
+    "categorie": "Logement & Administration",
+    "allemand": "Sind die Nebenkosten in der Miete schon enthalten?",
+    "francais": "Les charges sont-elles déjà comprises dans le loyer ?"
+  },
+  {
+    "id": 66,
+    "categorie": "Logement & Administration",
+    "allemand": "Wann wird hier der Müll abgeholt?",
+    "francais": "Quand les poubelles sont-elles ramassées ici ?"
+  },
+  {
+    "id": 67,
+    "categorie": "Logement & Administration",
+    "allemand": "Können Sie mir das WLAN-Passwort bitte aufschreiben?",
+    "francais": "Pouvez-vous me noter le mot de passe du Wi-Fi, s'il vous plaît ?"
+  },
+  {
+    "id": 68,
+    "categorie": "Logement & Administration",
+    "allemand": "Ich würde gerne ein Bankkonto eröffnen.",
+    "francais": "Je voudrais ouvrir un compte bancaire."
+  },
+  {
+    "id": 69,
+    "categorie": "Logement & Administration",
+    "allemand": "Können Sie mich auf Deutsch oder Englisch zurückrufen?",
+    "francais": "Pouvez-vous me rappeler en allemand ou en anglais ?"
+  },
+  {
+    "id": 70,
+    "categorie": "Logement & Administration",
+    "allemand": "Ich habe meinen Wohnungsschlüssel drinnen vergessen.",
+    "francais": "J'ai oublié mes clés d'appartement à l'intérieur."
+  },
+  {
+    "id": 71,
+    "categorie": "Logement & Administration",
+    "allemand": "Bis wann muss ich meine Steuererklärung einreichen?",
+    "francais": "Jusqu'à quand dois-je déposer ma déclaration d'impôts ?"
+  },
+  {
+    "id": 72,
+    "categorie": "Logement & Administration",
+    "allemand": "Darf ich hier meinen Namen an das Klingelschild kleben?",
+    "francais": "Puis-je coller mon nom sur la sonnette ici ?"
+  },
+  {
+    "id": 73,
+    "categorie": "Logement & Administration",
+    "allemand": "Ab welcher Uhrzeit gilt hier die Nachtruhe?",
+    "francais": "À partir de quelle heure commence le tapage nocturne interdit ici ?"
+  },
+  {
+    "id": 74,
+    "categorie": "Logement & Administration",
+    "allemand": "Wo muss ich dieses Dokument unterschreiben?",
+    "francais": "Où dois-je signer ce document ?"
+  },
+  {
+    "id": 75,
+    "categorie": "Logement & Administration",
+    "allemand": "Gibt es hier eine Waschmaschine, die ich mitbenutzen kann?",
+    "francais": "Y a-t-il une machine à laver que je peux utiliser ici ?"
+  },
+  {
+    "id": 76,
+    "categorie": "Santé & Urgences",
+    "allemand": "Ich brauche dringend einen Termin bei einem Arzt.",
+    "francais": "J'ai besoin de façon urgente d'un rendez-vous chez un médecin."
+  },
+  {
+    "id": 77,
+    "categorie": "Santé & Urgences",
+    "allemand": "Haben Sie etwas gegen Kopfschmerzen und Fieber?",
+    "francais": "Avez-vous quelque chose contre les maux de tête et la fièvre ?"
+  },
+  {
+    "id": 78,
+    "categorie": "Santé & Urgences",
+    "allemand": "Wie oft am Tag muss ich diese Tabletten nehmen?",
+    "francais": "Combien de fois par jour dois-je prendre ces comprimés ?"
+  },
+  {
+    "id": 79,
+    "categorie": "Santé & Urgences",
+    "allemand": "Mir ist seit heute Morgen ein bisschen schwindelig.",
+    "francais": "J'ai un peu le vertige depuis ce matin."
+  },
+  {
+    "id": 80,
+    "categorie": "Santé & Urgences",
+    "allemand": "Wo ist die nächste Notapotheke?",
+    "francais": "Où se trouve la pharmacie de garde la plus proche ?"
+  },
+  {
+    "id": 81,
+    "categorie": "Santé & Urgences",
+    "allemand": "Ich bin über meine Versicherung im Ausland abgesichert.",
+    "francais": "Je suis couvert par mon assurance à l'étranger."
+  },
+  {
+    "id": 82,
+    "categorie": "Santé & Urgences",
+    "allemand": "Brauche ich für dieses Medikament ein Rezept?",
+    "francais": "Ai-je besoin d'une ordonnance pour ce médicament ?"
+  },
+  {
+    "id": 83,
+    "categorie": "Santé & Urgences",
+    "allemand": "Könnten Sie bitte sofort einen Krankenwagen rufen?",
+    "francais": "Pourriez-vous appeler une ambulance immédiatement, s'il vous plaît ?"
+  },
+  {
+    "id": 84,
+    "categorie": "Santé & Urgences",
+    "allemand": "Ich habe meinen Geldbeutel mit meinen Ausweisen verloren.",
+    "francais": "J'ai perdu mon portefeuille avec mes papiers d'identité."
+  },
+  {
+    "id": 85,
+    "categorie": "Santé & Urgences",
+    "allemand": "Wo finde ich die nächste Polizeidienststelle?",
+    "francais": "Où puis-je trouver le commissariat de police le plus proche ?"
+  },
+  {
+    "id": 86,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Tut mir leid, dass ich zu spät komme, ich stand im Stau.",
+    "francais": "Désolé d'être en retard, j'étais dans les bouchons."
+  },
+  {
+    "id": 87,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Wollen wir unseren Termin auf nächste Woche verschieben?",
+    "francais": "Voulez-vous qu'on reporte notre rendez-vous à la semaine prochaine ?"
+  },
+  {
+    "id": 88,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Hast du am Wochenende schon etwas Besonderes vor?",
+    "francais": "As-tu déjà quelque chose de spécial de prévu ce week-end ?"
+  },
+  {
+    "id": 89,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Ich melde mich bei dir, sobald ich genauere Infos habe.",
+    "francais": "Je te recontacte dès que j'ai des informations plus précises."
+  },
+  {
+    "id": 90,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Das klingt nach einer richtig guten Idee.",
+    "francais": "Ça ressemble à une vraiment bonne idée."
+  },
+  {
+    "id": 91,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Ich schicke dir die Unterlagen noch heute Abend per E-Mail.",
+    "francais": "Je t'envoie les documents par e-mail dès ce soir."
+  },
+  {
+    "id": 92,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Wie war dein Tag? Hast du viel zu tun gehabt?",
+    "francais": "Comment s'est passée ta journée ? Tu as eu beaucoup de travail ?"
+  },
+  {
+    "id": 93,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Lass uns doch demnächst mal zusammen einen Kaffee trinken gehen.",
+    "francais": "Allons prendre un café ensemble prochainement."
+  },
+  {
+    "id": 94,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Ich brauche noch etwas Bedenkzeit, bevor ich mich entscheide.",
+    "francais": "J'ai encore besoin d'un peu de temps de réflexion avant de me décider."
+  },
+  {
+    "id": 95,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Was hältst du von diesem Vorschlag?",
+    "francais": "Que penses-tu de cette proposition ?"
+  },
+  {
+    "id": 96,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Ich mache jetzt gleich Feierabend und fahre nach Hause.",
+    "francais": "Je finis le travail tout de suite et je rentre chez moi."
+  },
+  {
+    "id": 97,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Das Wetter soll morgen leider wieder deutlich schlechter werden.",
+    "francais": "La météo devrait malheureusement se dégrader nettement demain."
+  },
+  {
+    "id": 98,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Vielen Dank für die Einladung, ich komme sehr gerne.",
+    "francais": "Merci beaucoup pour l'invitation, je viens avec grand plaisir."
+  },
+  {
+    "id": 99,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Ich kenne mich hier in der Gegend noch nicht so gut aus.",
+    "francais": "Je ne connais pas encore très bien le coin ici."
+  },
+  {
+    "id": 100,
+    "categorie": "Travail & Rendez-vous",
+    "allemand": "Wir sehen uns dann morgen pünktlich um neun Uhr.",
+    "francais": "On se voit donc demain à neuf heures précises."
+  }
+]
