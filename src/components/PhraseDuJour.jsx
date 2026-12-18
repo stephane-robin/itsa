@@ -10,7 +10,7 @@ export default function PhraseDuJour() {
   }, []);
 
   return (
-    <section className="card phrase">
+    <section className="phrase">
       <h2 className="card-title">Satz des Tages</h2>
       {error && <p className="error">{error}</p>}
       {!error && !phrase && <p className="muted">Chargement…</p>}

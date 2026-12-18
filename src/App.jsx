@@ -5,6 +5,7 @@ import Header from './components/Header.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Quiz from './pages/Quiz.jsx';
 import Revision from './pages/Revision.jsx';
+import Footer from './components/Footer.jsx';
 
 function MissingConfig() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/revision" element={<Revision />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <Footer />
       </StatsProvider>
     </BrowserRouter>
   );

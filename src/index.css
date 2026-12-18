@@ -49,16 +49,15 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
   text-decoration: none;
   letter-spacing: -0.5px;
   line-height: 1.1;
+  display: inline-flex;   /* texte et image sur une même ligne */
+  align-items: center;    /* centrés verticalement */
+  gap: 8px;               /* espace entre le texte et l'image */
 }
-.logo::after {
-  content: '';
-  display: inline-block;
-  width: 9px; height: 9px;
-  margin-left: 3px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, var(--das) 33%, var(--der) 33% 66%, var(--die) 66%);
+.logo-icon {
+  height: 28px;           /* un peu moins que la hauteur du texte (33px) */
+  width: auto;            /* garde les proportions de l'image */
+  display: block;
 }
-.today { color: var(--muted); font-size: 14px; }
 .global-score { display: grid; justify-items: end; line-height: 1.2; }
 .global-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .global-value { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -95,6 +94,19 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
 .error { color: var(--muted); margin: 8px 0 0; }
 .success { color: var(--muted); margin: 8px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
+.today { color: var(--muted);text-align:center;margin: 5px 20px 50px 0px; }
+.today::after {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 12px;
+  margin-left: 10px;
+  background: linear-gradient(90deg, var(--das) 33%, var(--der) 33% 66%, var(--die) 66%);
+}
+
+.image{
+  width:150px;
+}
+
 /* phrase du jour */
 
 .phrase-de {
@@ -106,10 +118,12 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
   color: var(--muted);
 }
 .phrase-fr { margin: 0; color: var(--muted); }
+.phrase{margin-bottom:50px;}
 
 /* formulaires */
+
 .word-form { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
-.word-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.word-form label { display: grid; gap: 4px; color: var(--muted); }
 .word-form .hint, .word-form .form-footer, .word-form .success, .word-form .error { grid-column: 1 / -1; }
 .hint { margin: 0;  color: var(--muted); }
 .form-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -124,7 +138,7 @@ input {
   background: #fcfbf8;
   width: 100%;
 }
-input:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #fff; }
+input:focus { outline: 1px solid var(--accent); outline-offset: 0px; background: #fff; }
 
 .button {
   font: inherit;
@@ -150,6 +164,7 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #f
   text-decoration: underline;
   cursor: pointer;
   justify-self: start;
+  margin:auto;
 }
 
 /* grands boutons */
@@ -206,8 +221,8 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #f
   border-radius: 10px;
   font-weight: 600;
 }
-.feedback.ok { background: #e6f2ea; color: var(--ok); }
-.feedback.ko { background: #f8e6e3; color: var(--ko); }
+.feedback.ok {color: var(--ok); }
+.feedback.ko {color: var(--ko); }
 .score { font-size: 56px; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
 .score.good { color: var(--ok); }
 .score.mid { color: #b7860b; }
@@ -270,3 +285,32 @@ input:focus { outline: 2px solid var(--ink); outline-offset: 1px; background: #f
   .mistakes li { grid-template-columns: 1fr auto; }
   .mistakes .given { display: none; }
 }
+
+/* footer */
+.pied{text-align:center;}
+
+/* toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  background-color: #ffffff;
+  color: var(--ok);
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  z-index: 100;
+  animation: toast-in 0.25s ease-out, toast-out 0.4s ease-in 4.6s forwards;
+}
+@keyframes toast-in  { from { opacity: 0; transform: translate(-50%, 16px); } }
+@keyframes toast-out { to   { opacity: 0; transform: translate(-50%, 16px); } }
+.toast-error { color: var(--ko); }
+
+/* carte recherche de mot */
+/* Carte "Wort suchen" */
+.lookup-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lookup-form input { flex: 1 1 200px; width: auto; }
+.lookup-results { display: flex; gap: 8px; flex-wrap: wrap; }

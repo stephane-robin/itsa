@@ -1,21 +1,22 @@
 import { useState } from 'react';
 import { formatGerman } from '../domain/gender.js';
-import { updateWord } from '../services/wordsService.js';
+import { updateWord, DuplicateWordError } from '../services/wordsService.js';
 import GenderPill from './GenderPill.jsx';
 
-/** Carte de révision : clic -> traduction ; "Modifier" -> correction du mot. */
-export default function RevisionCard({ word, onUpdated }) {
+/**
+ * Carte de révision : clic -> traduction ; "Modifier" -> correction du mot.
+ * Les messages (succès, doublon, erreur) sont affichés par la page via showToast.
+ */
+export default function RevisionCard({ word, onUpdated, showToast }) {
   const [revealed, setRevealed] = useState(false);
   const [editing, setEditing] = useState(false);
   const [german, setGerman] = useState(formatGerman(word));
   const [french, setFrench] = useState(word.french);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState(null);
 
   function startEdit() {
     setGerman(formatGerman(word));
     setFrench(word.french);
-    setError(null);
     setEditing(true);
   }
 
@@ -23,14 +24,18 @@ export default function RevisionCard({ word, onUpdated }) {
     e.preventDefault();
     if (!german.trim() || !french.trim()) return;
     setSaving(true);
-    setError(null);
     try {
       const updated = await updateWord(word.id, { french, german });
       onUpdated(updated);
       setEditing(false);
       setRevealed(true);
+      showToast('ok', 'Mot modifié avec succès');
     } catch (err) {
-      setError(err.message);
+      if (err instanceof DuplicateWordError) {
+        showToast('error', 'Ce mot existe déjà');
+      } else {
+        showToast('error', `Erreur : ${err.message}`);
+      }
     } finally {
       setSaving(false);
     }
@@ -58,7 +63,6 @@ export default function RevisionCard({ word, onUpdated }) {
               {saving ? '…' : 'OK'}
             </button>
           </div>
-          {error && <p className="error">{error}</p>}
         </form>
       </div>
     );

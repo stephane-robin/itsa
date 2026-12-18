@@ -126,7 +126,7 @@ export default function Quiz() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} correcte(s)
+        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
       </p>
       <section className="card quiz-card">
         <p className="quiz-fr">{word.french}</p>
@@ -148,15 +148,15 @@ export default function Quiz() {
         </form>
         {feedback && (
           <div className={`feedback ${feedback.ok ? 'ok' : 'ko'}`}>
-            <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
             <GenderPill word={word} />
+            <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
             <button ref={nextRef} className="button" onClick={next}>
               {index + 1 < questions.length ? 'Suivant' : 'Voir le résultat'}
             </button>
           </div>
         )}
       </section>
-      <Link to="/" className="link-button">Abandonner</Link>
+      <Link to="/" className="link-button">aufgeben</Link>
     </main>
   );
 }
