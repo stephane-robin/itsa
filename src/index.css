@@ -1,6 +1,7 @@
 :root {
   --bg: #f9f9f9;
   --surface: #ffffff;
+  --blanc: #ffffff;
   --ink: #1f1d1a;
   --muted: #6f6a62;
   --line: #e4dfd4;
@@ -74,18 +75,26 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
 }
 .revision { max-width: 1040px; }
 .card {
-  background: var(--surface);
+  background: var(--line);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px 22px;
+  margin:20px 0px 0px 0px;
 }
 .card-title {
-  margin: 0 0 10px;
-  font-size: 12px;
+  margin: 0 0 10px 0;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent);
   font-weight: 600;
+}
+.premium{
+  border:1px solid var(--accent);
+  border-radius:20px;
+  text-transform: none;
+  font-weight:200;
+  padding:0px 3px 0px 3px;
 }
 .muted { color: var(--muted); margin: 0; }
 .center { text-align: center; }
@@ -94,13 +103,13 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
 .error { color: var(--muted); margin: 8px 0 0; }
 .success { color: var(--muted); margin: 8px 0 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-.today { color: var(--muted);text-align:center;margin: 5px 20px 50px 0px; }
+.today { color: var(--muted);text-align:center;margin: 5px 20px 10px 0px; }
 .today::after {
   content: '';
   display: inline-block;
   width: 20px; height: 12px;
   margin-left: 10px;
-  background: linear-gradient(90deg, var(--das) 33%, var(--der) 33% 66%, var(--die) 66%);
+  background: linear-gradient(180deg, var(--das) 33%, var(--der) 33% 66%, var(--die) 66%);
 }
 
 .image{
@@ -118,7 +127,7 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
   color: var(--muted);
 }
 .phrase-fr { margin: 0; color: var(--muted); }
-.phrase{margin-bottom:50px;}
+.phrase{margin:20px 0px 0px 0px;}
 
 /* formulaires */
 
@@ -135,7 +144,7 @@ input {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fcfbf8;
+  background: #ffffff;
   width: 100%;
 }
 input:focus { outline: 1px solid var(--accent); outline-offset: 0px; background: #fff; }
@@ -167,22 +176,33 @@ input:focus { outline: 1px solid var(--accent); outline-offset: 0px; background:
   margin:auto;
 }
 
-/* grands boutons */
+/* cartes Quiz / Révision */
 
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .big-button {
-  display: grid;
-  gap: 2px;
-  padding: 22px;
+  display: flex;
+  flex-direction: column;       /* image en haut, texte en bas */
   border-radius: var(--radius);
+  overflow: hidden;             /* l'image suit les coins arrondis */
   text-decoration: none;
   color: #fff;
-  transition: transform 0.12s ease;
+  background: var(--accent);    /* couleur de la partie basse */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.big-button:hover { transform: translateY(-2px); }
-.big-button.quiz { background: var(--accent); }
-.big-button.revision { background: var(--accent); }
+.big-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
 .big-button.disabled { opacity: 0.35; pointer-events: none; }
+
+.big-image {
+  display: block;
+  width: 100%;
+  height: 300px;                /* hauteur de la partie image */
+  object-fit: cover;            /* remplit sans déformer (recadre si besoin) */
+}
+.big-body { display: grid; gap: 2px; padding: 16px 22px 20px; }
 .big-title { font-family: Georgia, serif; font-size: 26px; font-weight: 700; }
 .big-sub { font-size: 14px; opacity: 0.85; }
 
@@ -311,6 +331,20 @@ input:focus { outline: 1px solid var(--accent); outline-offset: 0px; background:
 
 /* carte recherche de mot */
 /* Carte "Wort suchen" */
-.lookup-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.lookup-form input { flex: 1 1 200px; width: auto; }
+/*.lookup-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.lookup-form input { flex: 1 1 200px; width: auto; }*/
 .lookup-results { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Connexion */
+.header-right { display: flex; align-items: center; gap: 18px; }
+.login-link {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--line); color: var(--muted);
+  transition: color 0.15s, border-color 0.15s;
+}
+.login-link:hover, .login-link.connected { color: var(--accent); border-color: var(--accent); }
+.login { max-width: 420px; }
+.login-form { display: grid; gap: 12px; }
+.login-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.locked { display: grid; gap: 12px; justify-items: start; }

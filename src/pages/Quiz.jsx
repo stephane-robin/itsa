@@ -6,10 +6,12 @@ import { pickRandom, percentage, QUIZ_SIZE } from '../domain/quiz.js';
 import { isCorrect } from '../domain/answer.js';
 import { formatPercent } from '../domain/stats.js';
 import { useStats } from '../context/StatsContext.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import GenderPill from '../components/GenderPill.jsx';
 
 export default function Quiz() {
   const { refresh, global } = useStats();
+  const { user } = useAuth();
   const [questions, setQuestions] = useState(null);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -62,6 +64,7 @@ export default function Quiz() {
       return;
     }
     setFinished(true);
+    if (!user) return; // non connecté : le quiz se joue, mais le score n'est pas enregistré
     const correct = answers.filter((a) => a.ok).length;
     try {
       await saveResult(correct, answers.length);
@@ -91,8 +94,9 @@ export default function Quiz() {
           <h2 className="card-title">Résultat</h2>
           <p className={`score ${score >= 80 ? 'good' : score >= 50 ? 'mid' : 'low'}`}>{formatPercent(score)}</p>
           <p className="muted">
-            {correct} bonnes réponses sur {answers.length}
+            {correct} bonnes réponses sur {answers.length} · réussite globale : {formatPercent(global)}
           </p>
+          {!user && <p className="muted">Score non enregistré : tu n'es pas connecté.</p>}
           {error && <p className="error">{error}</p>}
         </section>
         {mistakes.length > 0 && (
@@ -111,7 +115,7 @@ export default function Quiz() {
         )}
         <div className="row">
           <button className="button" onClick={start}>Nouveau quiz</button>
-          <Link to="/" className="button">Tableau de bord</Link>
+          <Link to="/" className="button button-ghost">Tableau de bord</Link>
         </div>
       </main>
     );
@@ -126,7 +130,7 @@ export default function Quiz() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
+        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} correcte(s)
       </p>
       <section className="card quiz-card">
         <p className="quiz-fr">{word.french}</p>
@@ -135,7 +139,7 @@ export default function Quiz() {
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="???"
+            placeholder={word.article ? 'der / die / das + mot' : 'mot allemand'}
             disabled={Boolean(feedback)}
             autoComplete="off"
             autoCapitalize="off"
@@ -148,15 +152,15 @@ export default function Quiz() {
         </form>
         {feedback && (
           <div className={`feedback ${feedback.ok ? 'ok' : 'ko'}`}>
-            <GenderPill word={word} />
             <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
+            <GenderPill word={word} />
             <button ref={nextRef} className="button" onClick={next}>
               {index + 1 < questions.length ? 'Suivant' : 'Voir le résultat'}
             </button>
           </div>
         )}
       </section>
-      <Link to="/" className="link-button">aufgeben</Link>
+      <Link to="/" className="link-button">Abandonner</Link>
     </main>
   );
 }

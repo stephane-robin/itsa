@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { addWord, DuplicateWordError } from '../services/wordsService.js';
 import { parseGerman } from '../domain/gender.js';
 import { useStats } from '../context/StatsContext.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 import GenderPill from './GenderPill.jsx';
 import Toast from './Toast.jsx';
 import { useToast } from '../hooks/useToast.js';
 
 export default function WordForm() {
   const { refresh } = useStats();
+  const { user } = useAuth();
   const [french, setFrench] = useState('');
   const [german, setGerman] = useState('');
   const [saving, setSaving] = useState(false);
@@ -16,7 +19,6 @@ export default function WordForm() {
 
   const preview = german.trim() ? parseGerman(german) : null;
   const canSave = french.trim() && german.trim() && !saving;
-
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -40,9 +42,20 @@ export default function WordForm() {
     }
   }
 
+  // Non connecté : le formulaire est remplacé par une invitation à se connecter.
+  if (!user) {
+    return (
+      <section className="card locked">
+        <h2 className="card-title">Neues Wort <span className="premium">premium</span></h2>
+        <p className="muted">🔒 Anmelden um neue Wörter hinzuzufügen.</p>
+        <Link to="/login" className="button">Anmelden</Link>
+      </section>
+    );
+  }
+
   return (
     <section className="card">
-      <h2 className="card-title">Neues Wort</h2>
+      <h2 className="card-title">Neues Wort <span className="premium">premium</span></h2>
       <form className="word-form" onSubmit={handleSubmit}>
         <p className="hint">
           Beginne bei einem reinen Nomen mit <b>der</b>, <b>die</b> oder <b>das</b> in Kleinbuchstaben.
@@ -69,7 +82,7 @@ export default function WordForm() {
             {preview && <GenderPill word={{ german: preview.word, ...preview }} size="sm" />}
           </span>
           <button type="submit" className="button" disabled={!canSave}>
-            {saving ? 'Enregistrement…' : 'Enregistrer'}
+            {saving ? 'Enregistrement…' : 'Speichern'}
           </button>
         </div>
 

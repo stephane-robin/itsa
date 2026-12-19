@@ -6,6 +6,8 @@ import Dashboard from './pages/Dashboard.jsx';
 import Quiz from './pages/Quiz.jsx';
 import Revision from './pages/Revision.jsx';
 import Footer from './components/Footer.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
+import Login from './pages/Login.jsx';
 
 function MissingConfig() {
   return (
@@ -26,6 +28,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+    <AuthProvider>
       <StatsProvider>
         <Header />
         <Routes>
@@ -33,9 +36,11 @@ export default function App() {
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/revision" element={<Revision />} />
           <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/login" element={<Login />} />
         </Routes>
         <Footer />
       </StatsProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

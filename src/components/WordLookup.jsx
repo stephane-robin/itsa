@@ -35,29 +35,39 @@ export default function WordLookup() {
   return (
     <section className="card">
       <h2 className="card-title">Wort suchen</h2>
-      <form className="lookup-form" onSubmit={handleSubmit}>
-        <input
-          value={french}
-          onChange={(e) => {
-            setFrench(e.target.value);
-            setResults([]); // efface l'ancien résultat dès qu'on modifie la saisie
-          }}
-          placeholder="la table ?"
-          aria-label="Mot français"
-          autoComplete="off"
-        />
-        <button type="submit" className="button" disabled={!canSearch}>
-          {searching ? '…' : 'Suchen'}
-        </button>
-        {results.length > 0 && (
+      <form className="word-form" onSubmit={handleSubmit}>
+        <p className="hint">
+          Suche ein französisches Wort in der Datenbank. Beginne bei einem reinen Nomen mit <b>le</b> oder <b>la</b> in Kleinbuchstaben.
+        </p>
+        <label>
+          Französisch
+          <input
+            value={french}
+            onChange={(e) => {
+              setFrench(e.target.value);
+              setResults([]); // efface l'ancien résultat dès qu'on modifie la saisie
+            }}
+            placeholder="la table ?"
+            aria-label="Mot français"
+            autoComplete="off"
+          />
+        </label>
+       
+        <div className="form-footer">
+          <span className="preview">
+             {results.length > 0 && (
           <span className="lookup-results">
             {results.map((w) => (
               <GenderPill key={w.id} word={w} />
             ))}
           </span>
         )}
+        </span>
+          <button type="submit" className="button" disabled={!canSearch}>
+            {searching ? '…' : 'Suchen'}
+          </button>
+        </div>
       </form>
-
       <Toast toast={toast} />
     </section>
   );

@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { formatGerman } from '../domain/gender.js';
 import { updateWord, DuplicateWordError } from '../services/wordsService.js';
 import GenderPill from './GenderPill.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
 /**
  * Carte de révision : clic -> traduction ; "Modifier" -> correction du mot.
  * Les messages (succès, doublon, erreur) sont affichés par la page via showToast.
  */
 export default function RevisionCard({ word, onUpdated, showToast }) {
+  const { user } = useAuth();
   const [revealed, setRevealed] = useState(false);
   const [editing, setEditing] = useState(false);
   const [german, setGerman] = useState(formatGerman(word));
@@ -74,7 +76,7 @@ export default function RevisionCard({ word, onUpdated, showToast }) {
         <span className="rev-fr">{word.french}</span>
         {revealed ? <GenderPill word={word} /> : <span className="rev-hidden">?</span>}
       </button>
-      {revealed && (
+      {revealed && user && (
         <button type="button" className="link-button rev-edit-btn" onClick={startEdit}>
           Modifier
         </button>
