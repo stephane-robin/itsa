@@ -20,7 +20,7 @@ export default function Quiz() {
   const [finished, setFinished] = useState(false);
   const [error, setError] = useState(null);
   const inputRef = useRef(null);
-  const nextRef = useRef(null);
+  const buttonRef = useRef(null);
 
   async function start() {
     setError(null);
@@ -42,14 +42,24 @@ export default function Quiz() {
     start();
   }, []);
 
+  // Réponse affichée : le focus va sur "Nächste" (Entrée = question suivante).
+  // Nouvelle question : le focus revient dans le champ de saisie.
   useEffect(() => {
-    if (feedback) nextRef.current?.focus();
+    if (feedback) buttonRef.current?.focus();
     else inputRef.current?.focus();
   }, [feedback, index, questions]);
 
-  function submitAnswer(e) {
+  /**
+   * Un seul bouton "Nächste", deux rôles :
+   * 1er clic -> valide la réponse ; 2e clic -> passe à la question suivante.
+   */
+  function handleSubmit(e) {
     e.preventDefault();
-    if (feedback) return;
+    if (finished) return;
+    if (feedback) {
+      next();
+      return;
+    }
     const word = questions[index];
     const result = { word, given: input.trim(), ok: isCorrect(input, word) };
     setFeedback(result);
@@ -130,38 +140,38 @@ export default function Quiz() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} correcte(s)
+        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
       </p>
       <div className="center">
         <img src="/interrogation3.png" alt="point d'interrogation" className="image" />
       </div>
-      <section className="card quiz-card">
-        <p className="quiz-fr">{word.french}</p>
-        <form onSubmit={submitAnswer} className="quiz-form">
+      <section className="quiz-card">
+        <form onSubmit={handleSubmit} className="quiz-answer">
+          <div className="quiz-head">
+            <p className="quiz-fr">{word.french}</p>
+            <button ref={buttonRef} type="submit" className="button">Nächste</button>
+          </div>
           <input
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={word.article ? '???' : '???'}
+            placeholder="???"
             disabled={Boolean(feedback)}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck="false"
             lang="de"
           />
-          {!feedback && (
-            <button type="submit" className="button">Valider</button>
-          )}
         </form>
-        {feedback && (
-          <div className={`feedback ${feedback.ok ? 'ok' : 'ko'}`}>
-            <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
-            <GenderPill word={word} />
-            <button ref={nextRef} className="button" onClick={next}>
-              {index + 1 < questions.length ? 'Suivant' : 'Voir le résultat'}
-            </button>
-          </div>
-        )}
+        {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
+        <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
+          {feedback && (
+            <>
+              <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
+              <GenderPill word={word} />
+            </>
+          )}
+        </div>
       </section>
       <Link to="/" className="link-button">Aufgeben</Link>
     </main>

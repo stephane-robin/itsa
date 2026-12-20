@@ -47,9 +47,9 @@ export default function Revision() {
         </div>
       )}
       <div className="row row-center">
-          <button className="button" onClick={load}>Neue Reihe</button>
-          <Link to="/" className="button">Dashboard</Link>
-        </div>
+        <button className="button" onClick={load}>Neue Reihe</button>
+        <Link to="/" className="button">Dashboard</Link>
+      </div>
     </main>
   );
 }
