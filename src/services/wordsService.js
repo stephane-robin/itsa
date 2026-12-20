@@ -3,13 +3,13 @@ import { parseGerman, cleanSpaces, formatGerman } from '../domain/gender.js';
 
 const COLUMNS = 'id, french, german, article, gender, color, created_at, updated_at';
 
-/** Erreur levée quand le mot allemand existe déjà dans le dictionnaire. */
+/** Erreur levée quand le mot français existe déjà dans le dictionnaire. */
 export class DuplicateWordError extends Error {
   constructor(existing) {
     super(
       existing
-        ? `Ce mot existe déjà : ${existing.french} → ${formatGerman(existing)}`
-        : 'Ce mot existe déjà dans le dictionnaire.',
+        ? `Ce mot français existe déjà : ${existing.french} → ${formatGerman(existing)}`
+        : 'Ce mot français existe déjà dans le dictionnaire.',
     );
     this.name = 'DuplicateWordError';
     this.existing = existing ?? null;
@@ -22,28 +22,15 @@ function escapeLike(text) {
 }
 
 /**
- * Cherche un mot allemand déjà enregistré.
- * Comparaison sans l'article et sans tenir compte des majuscules :
- * "der Tisch", "die Tisch" et "tisch" désignent le même mot.
- * Les trémas comptent : "Mutter" et "Mütter" restent deux mots différents.
- */
-export async function findByGerman(word, excludeId = null) {
-  let query = supabase.from('words').select(COLUMNS).ilike('german', escapeLike(word)).limit(1);
-  if (excludeId !== null) query = query.neq('id', excludeId);
-  const rows = unwrap(await query);
-  return rows[0] ?? null;
-}
-
-/**
  * Cherche les traductions d'un mot français (majuscules ignorées, texte exact).
  * Renvoie un tableau : un même mot français peut avoir plusieurs traductions.
  */
-export async function findByFrench(french) {
+export async function findByFrench(french, excludeId = null) {
   const text = cleanSpaces(french);
   if (!text) return [];
-  return unwrap(
-    await supabase.from('words').select(COLUMNS).ilike('french', escapeLike(text)).order('id'),
-  );
+  let query = supabase.from('words').select(COLUMNS).ilike('french', escapeLike(text)).order('id');
+  if (excludeId !== null) query = query.neq('id', excludeId);
+  return unwrap(await query);
 }
 
 /** Tous les mots (le tirage aléatoire se fait côté domaine). */
@@ -62,11 +49,15 @@ function isUniqueViolation(error) {
   return error?.code === '23505';
 }
 
-/** Ajoute un mot après avoir vérifié qu'il n'existe pas déjà. */
+/**
+ * Ajoute un mot après avoir vérifié que le mot FRANÇAIS n'existe pas déjà
+ * (majuscules et espaces superflus ignorés). Le même mot allemand peut,
+ * lui, apparaître plusieurs fois.
+ */
 export async function addWord({ french, german }) {
   const parsed = parseGerman(german);
 
-  const existing = await findByGerman(parsed.word);
+  const [existing] = await findByFrench(french);
   if (existing) throw new DuplicateWordError(existing);
 
   const row = {
@@ -77,27 +68,6 @@ export async function addWord({ french, german }) {
     color: parsed.color,
   };
   const { data, error } = await supabase.from('words').insert(row).select(COLUMNS).single();
-  if (isUniqueViolation(error)) throw new DuplicateWordError(null);
-  if (error) throw new Error(error.message);
-  return data;
-}
-
-/** Corrige un mot ; refuse si la correction crée un doublon d'un autre mot. */
-export async function updateWord(id, { french, german }) {
-  const parsed = parseGerman(german);
-
-  const existing = await findByGerman(parsed.word, id);
-  if (existing) throw new DuplicateWordError(existing);
-
-  const changes = {
-    german: parsed.word,
-    article: parsed.article,
-    gender: parsed.gender,
-    color: parsed.color,
-    updated_at: new Date().toISOString(),
-  };
-  if (french !== undefined) changes.french = cleanSpaces(french);
-  const { data, error } = await supabase.from('words').update(changes).eq('id', id).select(COLUMNS).single();
   if (isUniqueViolation(error)) throw new DuplicateWordError(null);
   if (error) throw new Error(error.message);
   return data;

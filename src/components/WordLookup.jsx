@@ -21,7 +21,7 @@ export default function WordLookup() {
     try {
       const found = await findByFrench(french);
       if (found.length === 0) {
-        showToast('error', "Ce mot n'est pas dans la base");
+        showToast('error', "Wort nicht in der Datenbank gefunden");
       } else {
         setResults(found);
       }
