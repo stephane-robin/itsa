@@ -290,8 +290,8 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
 .feedback.ok {color: var(--ok); }
 .feedback.ko {color: var(--ko); }
 .score { font-size: 56px; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
-.score.good { color: var(--ok); }
-.score.mid { color: #b7860b; }
+.score.good { color: #27e627; }
+.score.mid { color: var(--ok); }
 .score.low { color: var(--ko); }
 .mistakes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .mistakes li {

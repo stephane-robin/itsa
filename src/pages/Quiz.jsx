@@ -8,6 +8,8 @@ import { formatPercent } from '../domain/stats.js';
 import { useStats } from '../context/StatsContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import GenderPill from '../components/GenderPill.jsx';
+import { celebrationFor } from '../domain/celebration.js';
+import { launchConfetti, launchFireworks } from '../components/celebrate.js';
 
 export default function Quiz() {
   const { refresh, global } = useStats();
@@ -41,6 +43,15 @@ export default function Quiz() {
   useEffect(() => {
     start();
   }, []);
+
+  // Fin du quiz : confettis (>= 60 %) ou feu d'artifice (> 80 %)
+  useEffect(() => {
+    if (!finished || answers.length === 0) return;
+    const correct = answers.filter((a) => a.ok).length;
+    const kind = celebrationFor(percentage(correct, answers.length));
+    if (kind === 'fireworks') return launchFireworks();
+    if (kind === 'confetti') return launchConfetti();
+  }, [finished]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Réponse affichée : le focus va sur "Nächste" (Entrée = question suivante).
   // Nouvelle question : le focus revient dans le champ de saisie.
@@ -102,7 +113,7 @@ export default function Quiz() {
       <main className="page quiz-result">
         <section className="center">
           <h2 className="card-title">Ergebnis</h2>
-          <p className={`score ${score >= 80 ? 'good' : score >= 50 ? 'mid' : 'low'}`}>{formatPercent(score)}</p>
+          <p className={`score ${score >= 80 ? 'good' : score >= 60 ? 'mid' : 'low'}`}>{formatPercent(score)}</p>
           <p className="muted">
             {correct} richtige Antworten von {answers.length}
           </p>
@@ -117,13 +128,13 @@ export default function Quiz() {
                 <li key={word.id}>
                   <span>{word.french}</span>
                   <span className="given">{given || '(vide)'}</span>
-                  <GenderPill word={word} size="sm" />
+                  <GenderPill word={word} size="m" />
                 </li>
               ))}
             </ul>
           </section>
         )}
-        <div className="row">
+        <div className="row row-center">
           <button className="button" onClick={start}>Neues Quiz</button>
           <Link to="/" className="button">Dashboard</Link>
         </div>
