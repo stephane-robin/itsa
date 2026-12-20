@@ -178,8 +178,8 @@ export default function Quiz() {
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
           {feedback && (
             <>
-              <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
               <GenderPill word={word} />
+              <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
             </>
           )}
         </div>

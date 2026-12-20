@@ -1,15 +1,15 @@
 import { percentage } from './quiz.js';
 
 /**
- * Pourcentage global de réussite sur tous les tests :
- * total des bonnes réponses / total des questions posées.
+ * Pourcentage global de réussite : moyenne des scores de tous les quiz.
+ * Chaque quiz compte pour un, quel que soit son nombre de questions.
+ * Ex. : 100 % puis 50 % -> 75 %.
  * Renvoie null s'il n'y a encore aucun test.
  */
 export function globalPercentage(results) {
-  const total = results.reduce((sum, r) => sum + r.total, 0);
-  if (!total) return null;
-  const correct = results.reduce((sum, r) => sum + r.correct, 0);
-  return percentage(correct, total);
+  if (!results.length) return null;
+  const sum = results.reduce((acc, r) => acc + percentage(r.correct, r.total), 0);
+  return Math.round((sum / results.length) * 100) / 100;
 }
 
 /** Affichage français : 83,33 % -> "83,3 %". */
