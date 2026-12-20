@@ -1,4 +1,4 @@
-export const QUIZ_SIZE = 30;
+export const QUIZ_SIZE = 50;
 export const REVISION_SIZE = 50;
 
 /** Mélange de Fisher-Yates (renvoie une copie). `random` injectable pour les tests. */

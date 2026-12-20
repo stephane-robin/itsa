@@ -90,18 +90,18 @@ export default function Quiz() {
     const mistakes = answers.filter((a) => !a.ok);
     return (
       <main className="page quiz-result">
-        <section className="card center">
-          <h2 className="card-title">Résultat</h2>
+        <section className="center">
+          <h2 className="card-title">Ergebnis</h2>
           <p className={`score ${score >= 80 ? 'good' : score >= 50 ? 'mid' : 'low'}`}>{formatPercent(score)}</p>
           <p className="muted">
-            {correct} bonnes réponses sur {answers.length} · réussite globale : {formatPercent(global)}
+            {correct} richtige Antworten von {answers.length}
           </p>
           {!user && <p className="muted">Score non enregistré : tu n'es pas connecté.</p>}
           {error && <p className="error">{error}</p>}
         </section>
         {mistakes.length > 0 && (
           <section className="card">
-            <h2 className="card-title">À revoir</h2>
+            <h2 className="card-title">Noch einmal ansehen</h2>
             <ul className="mistakes">
               {mistakes.map(({ word, given }) => (
                 <li key={word.id}>
@@ -114,8 +114,8 @@ export default function Quiz() {
           </section>
         )}
         <div className="row">
-          <button className="button" onClick={start}>Nouveau quiz</button>
-          <Link to="/" className="button button-ghost">Tableau de bord</Link>
+          <button className="button" onClick={start}>Neues Quiz</button>
+          <Link to="/" className="button">Dashboard</Link>
         </div>
       </main>
     );
@@ -132,6 +132,9 @@ export default function Quiz() {
       <p className="muted">
         Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} correcte(s)
       </p>
+      <div className="center">
+        <img src="/interrogation3.png" alt="point d'interrogation" className="image" />
+      </div>
       <section className="card quiz-card">
         <p className="quiz-fr">{word.french}</p>
         <form onSubmit={submitAnswer} className="quiz-form">
@@ -139,7 +142,7 @@ export default function Quiz() {
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={word.article ? 'der / die / das + mot' : 'mot allemand'}
+            placeholder={word.article ? '???' : '???'}
             disabled={Boolean(feedback)}
             autoComplete="off"
             autoCapitalize="off"
@@ -160,7 +163,7 @@ export default function Quiz() {
           </div>
         )}
       </section>
-      <Link to="/" className="link-button">Abandonner</Link>
+      <Link to="/" className="link-button">Aufgeben</Link>
     </main>
   );
 }

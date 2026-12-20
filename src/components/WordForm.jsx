@@ -29,11 +29,11 @@ export default function WordForm() {
       await addWord({ french, german });
       setFrench('');
       setGerman('');
-      showToast('ok', 'Mot ajouté avec succès');
+      showToast('ok', 'Erfolgreich hinzugefügt');
       refresh();
     } catch (err) {
       if (err instanceof DuplicateWordError) {
-        showToast('error', 'Ce mot existe déjà');
+        showToast('error', ' Dieses Wort ist schon vorhanden');
       } else {
         setError(err.message);
       }
@@ -58,18 +58,21 @@ export default function WordForm() {
       <h2 className="card-title">Neues Wort <span className="premium">premium</span></h2>
       <form className="word-form" onSubmit={handleSubmit}>
         <p className="hint">
-          Beginne bei einem reinen Nomen mit <b>der</b>, <b>die</b> oder <b>das</b> in Kleinbuchstaben.
+          Beginne bei einem reinen Nomen mit <b>le</b> oder <b>la</b> in Kleinbuchstaben.
+        </p>
+        <p className="hint">
+          <i>Pour les noms commence par <b>le</b> ou <b>la</b> en minuscules.</i>
         </p>
         <label>
           Französisch
-          <input value={french} onChange={(e) => setFrench(e.target.value)} placeholder="la table ?" autoComplete="off" />
+          <input value={french} onChange={(e) => setFrench(e.target.value)} placeholder="la table" autoComplete="off" />
         </label>
         <label>
           Deutsch
           <input
             value={german}
             onChange={(e) => setGerman(e.target.value)}
-            placeholder="der Tisch ?"
+            placeholder="der Tisch"
             autoComplete="off"
             autoCapitalize="off"
             spellCheck="false"

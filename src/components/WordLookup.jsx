@@ -39,6 +39,9 @@ export default function WordLookup() {
         <p className="hint">
           Suche ein französisches Wort in der Datenbank. Beginne bei einem reinen Nomen mit <b>le</b> oder <b>la</b> in Kleinbuchstaben.
         </p>
+        <p className="hint">
+          <i>Cherche un mot français dans la base de données. Commence par <b>le</b> ou <b>la</b> en minuscules s'il s'agit d'un nom.</i>
+        </p>
         <label>
           Französisch
           <input
@@ -47,7 +50,7 @@ export default function WordLookup() {
               setFrench(e.target.value);
               setResults([]); // efface l'ancien résultat dès qu'on modifie la saisie
             }}
-            placeholder="la table ?"
+            placeholder="la table"
             aria-label="Mot français"
             autoComplete="off"
           />

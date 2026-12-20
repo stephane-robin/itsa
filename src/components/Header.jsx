@@ -9,7 +9,7 @@ function UserIcon({ connected }) {
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
       <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="1.8" />
       <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      {connected && <circle cx="19.5" cy="5" r="3.5" fill="var(--ok)" stroke="var(--surface)" strokeWidth="1.5" />}
+      {connected && <circle cx="19.5" cy="5" r="3.5" fill="var(--ok)" stroke="var(--blanc)" strokeWidth="1.5" />}
     </svg>
   );
 }

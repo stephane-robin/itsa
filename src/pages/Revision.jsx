@@ -33,9 +33,12 @@ export default function Revision() {
 
   return (
     <main className="page revision">
-      <div className="row space-between">
+      <div className="space-between">
         <p className="muted">
           Klicke auf ein Wort, um seine Übersetzung zu sehen.
+        </p>
+        <p className="muted">
+          <i>Clique sur un mot pour voir sa traduction</i>
         </p>
         <div className="row">
           <button className="button" onClick={load}>Neue Reihe</button>
