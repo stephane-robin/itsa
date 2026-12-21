@@ -305,6 +305,12 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   border-bottom: 1px solid var(--line);
 }
 .mistakes .given { color: var(--ko); text-decoration: line-through; }
+.feedback-row {
+  display: flex;
+  justify-content: space-between; /* mot allemand à gauche, Richtig/Falsch à droite */
+  align-items: center;            /* centrés verticalement */
+  flex: 1;                        /* occupe toute la largeur de la zone .feedback */
+}
 
 
 /* === REVISION CARTES QUI SE RETOURNENT ======================= */

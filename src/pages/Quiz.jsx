@@ -178,10 +178,10 @@ export default function Quiz() {
         {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
           {feedback && (
-            <>
+            <div className="feedback-row">
               <GenderPill word={word} />
               <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
-            </>
+            </div>
           )}
         </div>
       </section>

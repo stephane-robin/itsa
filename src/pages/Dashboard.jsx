@@ -22,22 +22,37 @@ export default function Dashboard() {
       </div>
       <PhraseDuJour />
       <section className="actions">
-        <Link to="/quiz" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        {/* ENTRAINEMENT */}
+        <Link to="" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz2.jpg" alt="" className="big-image" />
+            <img src="/training6.png" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Quiz</span>
-            <span className="big-sub">{QUIZ_SIZE} Wörter zum Übersetzen</span>
+            <span className="big-title">Ausbildung</span>
+            <span className="big-sub">{REVISION_SIZE} Wörter zum Verbinden</span>
+            <span className="big-sub"><i>{REVISION_SIZE} mots à relier</i></span>
           </span>
         </Link>
+        {/* REVISION */}
         <Link to="/revision" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgRevision.png" alt="" className="big-image" />
+            <img src="/imgRevision.png" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Wiederholung</span>
             <span className="big-sub">{REVISION_SIZE} Wörter zum Umdrehen</span>
+            <span className="big-sub"><i>{REVISION_SIZE} mots à retourner</i></span>
+          </span>
+        </Link>
+        {/* QUIZ */}
+        <Link to="/quiz" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+          <span className="big-media">
+            <img src="/imgQuiz3.jpg" alt="quiz" className="big-image" />
+          </span>
+          <span className="big-body">
+            <span className="big-title">Quiz</span>
+            <span className="big-sub">{QUIZ_SIZE} Wörter zum Übersetzen</span>
+            <span className="big-sub"><i>{REVISION_SIZE} mots à traduire</i></span>
           </span>
         </Link>
       </section>

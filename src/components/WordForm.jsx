@@ -82,7 +82,7 @@ export default function WordForm() {
 
         <div className="form-footer">
           <span className="preview">
-            {preview && <GenderPill word={{ german: preview.word, ...preview }} size="sm" />}
+            {preview && <GenderPill word={{ german: preview.word, ...preview }} size="m" />}
           </span>
           <button type="submit" className="button" disabled={!canSave}>
             {saving ? 'Enregistrement…' : 'Speichern'}
