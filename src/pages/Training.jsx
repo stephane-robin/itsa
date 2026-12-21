@@ -1,0 +1,157 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { listWords } from '../services/wordsService.js';
+import { buildRounds, isMatch } from '../domain/training.js';
+import { formatGerman } from '../domain/gender.js';
+import GenderPill from '../components/GenderPill.jsx';
+
+const NEXT_ROUND_DELAY = 1200; // pause avant la manche suivante (ms)
+
+export default function Training() {
+  const [rounds, setRounds] = useState(null);
+  const [roundIndex, setRoundIndex] = useState(0);
+  const [selected, setSelected] = useState(null); // { side: 'fr' | 'de', id }
+  const [matched, setMatched] = useState({ fr: new Set(), de: new Set() });
+  const [wrong, setWrong] = useState(null); // { fr: id, de: id } : paire rouge en attente
+  const [mistakes, setMistakes] = useState(0);
+  const [error, setError] = useState(null);
+
+  async function load() {
+    setRounds(null);
+    setError(null);
+    setRoundIndex(0);
+    setMistakes(0);
+    resetRound();
+    try {
+      setRounds(buildRounds(await listWords()));
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
+  function resetRound() {
+    setSelected(null);
+    setWrong(null);
+    setMatched({ fr: new Set(), de: new Set() });
+  }
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const round = rounds?.[roundIndex];
+  const roundDone = Boolean(round) && matched.fr.size === round.french.length;
+  const isLastRound = rounds && roundIndex === rounds.length - 1;
+  const finished = roundDone && isLastRound;
+
+  // Manche terminée : on passe automatiquement à la suivante
+  useEffect(() => {
+    if (!roundDone || isLastRound) return;
+    const timer = setTimeout(() => {
+      setRoundIndex((i) => i + 1);
+      resetRound();
+    }, NEXT_ROUND_DELAY);
+    return () => clearTimeout(timer);
+  }, [roundDone, isLastRound]);
+
+  function handleClick(side, word) {
+    if (matched[side].has(word.id)) return; // carte déjà associée : elle ne joue plus
+
+    // Carte rouge : un clic enlève le rouge de la paire, les deux cartes redeviennent jouables
+    if (wrong && wrong[side] === word.id) {
+      setWrong(null);
+      return;
+    }
+
+    // Aucune sélection : on sélectionne
+    if (!selected) {
+      setSelected({ side, id: word.id });
+      return;
+    }
+    // Même carte : on désélectionne
+    if (selected.side === side && selected.id === word.id) {
+      setSelected(null);
+      return;
+    }
+    // Même colonne : la sélection passe sur la nouvelle carte
+    if (selected.side === side) {
+      setSelected({ side, id: word.id });
+      return;
+    }
+
+    // Deux colonnes différentes : on teste l'association
+    const fr = side === 'fr' ? word : round.french.find((w) => w.id === selected.id);
+    const de = side === 'de' ? word : round.german.find((w) => w.id === selected.id);
+    setSelected(null);
+    if (isMatch(fr, de)) {
+      setMatched((m) => ({ fr: new Set(m.fr).add(fr.id), de: new Set(m.de).add(de.id) }));
+    } else {
+      setWrong({ fr: fr.id, de: de.id });
+      setMistakes((n) => n + 1);
+    }
+  }
+
+  function stateOf(side, id) {
+    if (matched[side].has(id)) return 'correct';
+    if (wrong?.[side] === id) return 'wrong';
+    if (selected?.side === side && selected.id === id) return 'selected';
+    return '';
+  }
+
+  function renderCell(side, word) {
+    const state = stateOf(side, word.id);
+    return (
+      <button
+        key={`${side}-${word.id}`}
+        type="button"
+        className={`match-cell ${state}`}
+        onClick={() => handleClick(side, word)}
+        aria-pressed={state === 'selected'}
+        disabled={state === 'correct'}
+        lang={side === 'de' ? 'de' : 'fr'}
+      >
+        {side === 'fr' ? word.french : state === 'correct' ? <GenderPill word={word} size="sm" /> : formatGerman(word)}
+      </button>
+    );
+  }
+
+  return (
+    <main className="page training">
+      <div>
+        <p className="muted">Verbinde jedes französische Wort mit seiner deutschen Übersetzung.</p>
+        <p className="muted"><i>Relie chaque mot français à sa traduction allemande.</i></p>
+      </div>
+
+      {error && <p className="error">{error}</p>}
+      {!rounds && !error && <p className="muted">Chargement…</p>}
+      {rounds && rounds.length === 0 && <p className="muted">Aucun mot dans le dictionnaire pour l'instant.</p>}
+
+      {round && (
+        <>
+          <p className="muted center">
+            Runde {roundIndex + 1} / {rounds.length} · {mistakes} Fehler
+          </p>
+          <div className="match-grid">
+            <div className="match-col-fr">
+              {round.french.map((w) => renderCell('fr', w))}
+            </div>
+            <div className="match-col-de">
+              {round.german.map((w) => renderCell('de', w))}
+            </div>
+          </div>
+          {roundDone && !finished && <p className="center match-done">✓ Runde geschafft!</p>}
+          {finished && (
+            <p className="center match-done">
+              ✓ Fertig! {rounds.reduce((n, r) => n + r.french.length, 0)} Paare gefunden, {mistakes} Fehler.
+            </p>
+          )}
+        </>
+      )}
+
+      <div className="row row-center">
+        <button className="button" onClick={load}>Neue Reihe</button>
+        <Link to="/" className="button">Dashboard</Link>
+      </div>
+    </main>
+  );
+}

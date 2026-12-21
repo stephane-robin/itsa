@@ -542,3 +542,41 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
 @media (prefers-reduced-motion: reduce) {
   .gem-toast, .level-card, .level-card .coin { animation: none; }
 }
+
+
+/* === ENTRAINEMENT : ASSOCIER LES MOTS ============================ */
+
+.training { max-width: 900px; }
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;   /* 1 colonne française, 2 colonnes allemandes */
+  gap: 12px;
+}
+.match-col-fr { display: grid; grid-template-rows: repeat(5, 1fr); gap: 8px; }
+.match-col-de { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, 1fr); gap: 8px; }
+.match-cell {
+  font: inherit;
+  color: var(--muted);
+  background: var(--blanc);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 10px;
+  min-height: 56px;
+  cursor: pointer;
+  text-align: center;
+  overflow-wrap: anywhere;        /* les longs mots allemands passent à la ligne */
+  hyphens: auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.match-col-fr .match-cell { font-weight: 600; }
+.match-cell:hover { border-color: var(--accent); }
+.match-cell.selected { border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgba(32, 180, 185, 0.2); }
+.match-cell.correct { background: #e6f4ea; border-color: var(--ok); cursor: default; box-shadow: none; }
+.match-cell.wrong { background: #fbe7e5; border-color: var(--ko); }
+.match-done { color: var(--ok); font-weight: 600; margin: 0; }
+@media (max-width: 600px) {
+  .match-grid { gap: 8px; }
+  .match-col-fr, .match-col-de { gap: 6px; }
+  .match-cell { font-size: 0.85rem; padding: 6px; min-height: 52px; border-radius: 10px; }
+}

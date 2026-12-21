@@ -5,6 +5,7 @@ import Header from './components/Header.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Quiz from './pages/Quiz.jsx';
 import Revision from './pages/Revision.jsx';
+import Training from './pages/Training.jsx';
 import Footer from './components/Footer.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import Login from './pages/Login.jsx';
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/quiz" element={<Quiz />} />
           <Route path="/revision" element={<Revision />} />
+          <Route path="/training" element={<Training />} />
           <Route path="*" element={<Navigate to="/" replace />} />
           <Route path="/login" element={<Login />} />
         </Routes>

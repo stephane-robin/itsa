@@ -23,7 +23,7 @@ export default function Dashboard() {
       <PhraseDuJour />
       <section className="actions">
         {/* ENTRAINEMENT */}
-        <Link to="" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/training6.png" alt="entrainement" className="big-image" />
           </span>
