@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { useStats } from '../context/StatsContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatPercent } from '../domain/stats.js';
+import { useGems } from '../context/GemsContext.jsx';
+import { DiamondIcon, Coin } from './GemIcons.jsx';
 
 /** Icône "personne" ; un point vert s'ajoute quand tu es connecté. */
 function UserIcon({ connected }) {
@@ -17,6 +19,7 @@ function UserIcon({ connected }) {
 export default function Header() {
   const { global, tests, words } = useStats();
   const { user } = useAuth();
+  const { total, level } = useGems();
 
   return (
     <header className="header">
@@ -36,8 +39,12 @@ export default function Header() {
           <UserIcon connected={Boolean(user)} />
         </Link>
         <div className="global-score" title="Réussite globale sur tous les quiz">
-          <span className="global-label">Réussite</span>
+          <span className="global-label">Erfolg</span>
           <span className="global-value">{formatPercent(global)}</span>
+          <span className="global-gems" title={level ? `${total} Gems · Niveau ${level.label}` : `${total} Gems`}>
+            <DiamondIcon /> {total.toLocaleString('de-DE')}
+            {level && <Coin level={level} />}
+          </span>
           <span className="global-meta">
             {tests} quiz · {words} mots
           </span>

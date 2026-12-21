@@ -7,6 +7,7 @@ import { isCorrect } from '../domain/answer.js';
 import { formatPercent } from '../domain/stats.js';
 import { useStats } from '../context/StatsContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useGems } from '../context/GemsContext.jsx';
 import GenderPill from '../components/GenderPill.jsx';
 import { celebrationFor } from '../domain/celebration.js';
 import { launchConfetti, launchFireworks } from '../components/celebrate.js';
@@ -14,6 +15,7 @@ import { launchConfetti, launchFireworks } from '../components/celebrate.js';
 export default function Quiz() {
   const { refresh, global } = useStats();
   const { user } = useAuth();
+  const { quizFinished } = useGems();
   const [questions, setQuestions] = useState(null);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -85,11 +87,16 @@ export default function Quiz() {
       return;
     }
     setFinished(true);
-    if (!user) return; // non connecté : le quiz se joue, mais le score n'est pas enregistré
     const correct = answers.filter((a) => a.ok).length;
+    const score = percentage(correct, answers.length);
+    if (!user) {
+      quizFinished(score, null); // non connecté : gems annoncés par un toast, rien n'est enregistré
+      return;
+    }
     try {
-      await saveResult(correct, answers.length);
+      const saved = await saveResult(correct, answers.length);
       refresh();
+      quizFinished(score, saved.id);
     } catch (e) {
       setError(`Le résultat n'a pas pu être enregistré : ${e.message}`);
     }
@@ -147,12 +154,6 @@ export default function Quiz() {
 
   return (
     <main className="page quiz">
-      <div className="progress" aria-label={`Question ${index + 1} sur ${questions.length}`}>
-        <div className="progress-bar" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="muted">
-        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
-      </p>
       <div className="center">
         <img src="/interrogation3.png" alt="point d'interrogation" className="image" />
       </div>
@@ -184,6 +185,12 @@ export default function Quiz() {
           )}
         </div>
       </section>
+      <div className="progress" aria-label={`Question ${index + 1} sur ${questions.length}`}>
+        <div className="progress-bar" style={{ width: `${progress}%` }} />
+      </div>
+      <p className="muted">
+        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
+      </p>
       <Link to="/" className="link-button">Aufgeben</Link>
     </main>
   );

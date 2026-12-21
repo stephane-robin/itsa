@@ -6,14 +6,23 @@ import GenderPill from './GenderPill.jsx';
  * recto = mot français, verso = traduction allemande dans sa pastille de couleur.
  * Un nouveau clic la retourne à nouveau vers la question.
  */
-export default function RevisionCard({ word }) {
+export default function RevisionCard({ word, onFirstFlip }) {
   const [flipped, setFlipped] = useState(false);
+  const [seen, setSeen] = useState(false);
+
+  function handleClick() {
+    setFlipped((f) => !f);
+    if (!seen) {
+      setSeen(true);
+      onFirstFlip?.(word.id); // signale à la page que cette carte a été retournée au moins une fois
+    }
+  }
 
   return (
     <button
       type="button"
       className={`rev-card ${flipped ? 'flipped' : ''}`}
-      onClick={() => setFlipped((f) => !f)}
+      onClick={handleClick}
       aria-pressed={flipped}
       aria-label={flipped ? `${word.french} : traduction affichée` : `${word.french} : afficher la traduction`}
     >

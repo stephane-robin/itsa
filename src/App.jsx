@@ -8,6 +8,8 @@ import Revision from './pages/Revision.jsx';
 import Footer from './components/Footer.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import Login from './pages/Login.jsx';
+import { GemsProvider } from './context/GemsContext.jsx';
+import GemsOverlay from './components/GemsOverlay.jsx';
 
 function MissingConfig() {
   return (
@@ -30,6 +32,7 @@ export default function App() {
     <BrowserRouter>
     <AuthProvider>
       <StatsProvider>
+      <GemsProvider>
         <Header />
         <Routes>
           <Route path="/" element={<Dashboard />} />
@@ -39,6 +42,8 @@ export default function App() {
           <Route path="/login" element={<Login />} />
         </Routes>
         <Footer />
+        <GemsOverlay />
+      </GemsProvider>
       </StatsProvider>
       </AuthProvider>
     </BrowserRouter>

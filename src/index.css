@@ -136,7 +136,7 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
 .word-form label { display: grid; gap: 4px; }
 .word-form .hint, .word-form .form-footer, .word-form .success, .word-form .error { grid-column: 1 / -1; }
 .hint { margin: 0;}
-.form-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.form-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-right:10px;padding-left:10px;}
 .preview { display: flex; gap: 8px; align-items: center; font-size: 0.75rem; min-height: 28px; }
 input {
   font: inherit;
@@ -274,6 +274,8 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  padding-left:10px;
+  padding-right:10px;
 }
 .quiz-head .quiz-fr { text-align: left; }
 .quiz-answer input { font-size: 1rem; }
@@ -346,14 +348,15 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
 .rev-back { transform: rotateY(180deg); border-color: var(--accent); }
 .rev-card:hover .rev-side { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); }
 .rev-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
-.rev-fr { font-weight: 600; text-align: center; }
-.rev-fr-small { font-size: 0.8rem; text-align: center; }
+.rev-fr { font-size:1.1rem;font-weight: 600; text-align: center; }
+.rev-fr-small { font-size: 1rem; text-align: center; }
 .rev-hidden {
   width: 34px; height: 34px;
   border-radius: 50%;
   border: 1px dashed var(--line);
   display: grid; place-items: center;
 }
+.rev-card .pill{font-size:1rem;}
 @media (prefers-reduced-motion: reduce) {
   .rev-inner { transition: none; }
 }
@@ -370,6 +373,12 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   .big-image { height: 180px; }             /* moins haute que les 300px de l'ordinateur */
   .mistakes li { grid-template-columns: 1fr auto; }
   .mistakes .given { display: none; }
+    /* cartes de révision : texte plus grand sur téléphone */
+  .rev-card { height: 150px; }                          /* un peu plus de place */
+  .rev-fr { font-size: 1.35rem; }                       /* mot français (recto) */
+  .rev-card .pill { font-size: 1.3rem; padding: 2px 12px; }  /* mot allemand (verso) */
+  .rev-fr-small { font-size: 1rem; }                    /* rappel français (verso) */
+  .rev-hidden { width: 40px; height: 40px; font-size: 1.2rem; }
 }
 
 /* === FOOTER ================================== */
@@ -448,3 +457,82 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
   .dashboard { overflow-x: hidden; } /* rien ne depasse lateralement */
 }
 .brush-wrap > .card { position: relative; }
+
+
+/* === GEMS, FLAMMES ET NIVEAUX ================================== */
+
+.global-gems {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gem-icon, .coin { display: block; flex-shrink: 0; }
+.global-gems .coin { margin-left: 4px; }
+
+/* toasts des gems : empilés en haut, sous le header (pas de conflit avec les toasts du bas) */
+.gem-toasts {
+  position: fixed;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  z-index: 150;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+.gem-toast {
+  background: var(--blanc);
+  color: var(--ok);
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  animation: gem-in 0.25s ease-out, gem-out 0.4s ease-in 4.6s forwards;
+}
+.gem-toast-error { color: var(--ko); }
+@keyframes gem-in  { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes gem-out { to   { opacity: 0; transform: translateY(-12px); } }
+
+/* flammes de la semaine (page Révision) */
+.week-flames { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.flame-day { display: grid; justify-items: center; gap: 2px; font-size: 0.75rem; }
+.flame { font-size: 1.5rem; filter: grayscale(1); opacity: 0.25; }
+.flame-day.lit .flame { filter: none; opacity: 1; }
+.flame-day.is-today .flame-label { color: var(--accent); font-weight: 700; }
+
+/* page "niveau atteint" */
+.level-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(31, 29, 26, 0.55);
+}
+.level-card {
+  background: var(--blanc);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: level-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.level-card .coin { animation: coin-spin 1.2s ease-out; }
+.level-name { margin: 0; font-size: 2rem; }
+@keyframes level-pop { from { transform: scale(0.7); opacity: 0; } }
+@keyframes coin-spin { from { transform: rotateY(540deg) scale(0.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .gem-toast, .level-card, .level-card .coin { animation: none; }
+}
