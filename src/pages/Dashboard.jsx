@@ -36,7 +36,7 @@ export default function Dashboard() {
         {/* GENRES */}
         <Link to="" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.jpg" alt="quiz" className="big-image" />
+            <img src="/imgQuiz8.png" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Geschlechter</span>
@@ -47,7 +47,7 @@ export default function Dashboard() {
         {/* COMPLETER */}
         <Link to="" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.jpg" alt="quiz" className="big-image" />
+            <img src="/imgQuiz9.png" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Ausfüllen</span>
