@@ -132,7 +132,14 @@ export default function Training() {
 
       {round && (
         <>
-          <p className="muted center">
+                    {/* une manche terminée = un pas de la barre (5 manches -> 20 % chacune) */}
+          <div className="progress" aria-label={`Runde ${roundIndex + 1} von ${rounds.length}`}>
+            <div
+              className="progress-bar"
+              style={{ width: `${((roundIndex + (roundDone ? 1 : 0)) / rounds.length) * 100}%` }}
+            />
+          </div>
+          <p className="muted">
             Runde {roundIndex + 1} / {rounds.length} · {mistakes} Fehler
           </p>
           <div className="match-grid">

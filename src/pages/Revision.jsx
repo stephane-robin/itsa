@@ -44,9 +44,8 @@ export default function Revision() {
 
   return (
     <main className="page revision">
-            <WeekFlames />
-
-      <div className="space-between">
+      <WeekFlames />
+      <div>
         <p className="muted center">
           Klicke auf ein Wort, um seine Übersetzung zu sehen.
         </p>
