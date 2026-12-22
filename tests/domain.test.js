@@ -67,8 +67,8 @@ describe('quiz et statistiques', () => {
     expect(percentage(25, 30)).toBe(83.33);
     expect(percentage(0, 0)).toBe(0);
   });
-  it('pourcentage global pondéré par le nombre de questions', () => {
-    expect(globalPercentage([{ correct: 30, total: 30 }, { correct: 0, total: 10 }])).toBe(75);
+  it('pourcentage global = moyenne des scores des quiz', () => {
+    expect(globalPercentage([{ correct: 30, total: 30 }, { correct: 0, total: 10 }])).toBe(50);
     expect(globalPercentage([])).toBeNull();
     expect(formatPercent(83.33)).toMatch(/^83,3\s%$/);
   });

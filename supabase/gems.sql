@@ -9,7 +9,7 @@
 create table if not exists public.gem_events (
   id          bigint generated always as identity primary key,
   key         text not null unique,
-  kind        text not null check (kind in ('start','quiz','revision','week','missed_day')),
+  kind        text not null check (kind in ('start','quiz','revision','week','missed_day','genres')),
   amount      int  not null,
   day         date not null,
   created_at  timestamptz not null default now()

@@ -580,3 +580,73 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
   .match-col-fr, .match-col-de { gap: 6px; }
   .match-cell { font-size: 0.85rem; padding: 6px; min-height: 52px; border-radius: 10px; }
 }
+
+
+/* === GENRES : DER, DIE OU DAS ? ================================= */
+
+.genres-card { display: grid; gap: 18px; padding: 32px 26px; }
+.genres-word { margin: 0; font-size: 1.6rem; font-weight: 600; color: var(--ink); }
+.genres-word .pill { font-size: 1.4rem; padding: 2px 12px; }
+.article-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.article-button {
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  padding: 14px 0;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.article-button:hover:not(:disabled) { transform: translateY(-2px); }
+.article-button:disabled { cursor: default; opacity: 0.35; }
+.article-button.chosen { opacity: 1; border-color: var(--ink); }
+.article-red { background: var(--der); }
+.article-yellow { background: var(--die); }
+.article-black { background: var(--das); }
+@media (max-width: 600px) {
+  .genres-card { padding: 20px 4px; }
+  .genres-word { font-size: 1.35rem; }
+}
+
+
+/* === COMPLETER : LETTRES MANQUANTES ============================= */
+
+.completion-pattern {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  min-width: 0;
+}
+.slot-article { font-weight: 600; font-size: 1.1rem; }
+.slots {                    /* toujours sur une seule ligne : les cases rétrécissent pour les mots longs */
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1.7em));
+  gap: 4px;
+  min-width: 0;
+}
+.slot {                     /* une case par lettre */
+  height: 2.1em;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--blanc);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.slot.empty {               /* lettre manquante : case vide, bord accentué */
+  border: 2px dashed var(--accent);
+  background: #f2fbfb;
+}
+.slot.space { border: none; background: none; }
+.completion .quiz-answer input::placeholder { letter-spacing: 0.15em; }
+@media (max-width: 600px) {
+  .slots { gap: 3px; }
+  .slots { grid-template-columns: repeat(var(--n), minmax(0, 1.35em)); }
+  .slot { height: 1.8em; font-size: 0.95rem; border-radius: 6px; }
+}

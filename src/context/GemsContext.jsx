@@ -164,6 +164,21 @@ export function GemsProvider({ children }) {
     }
   }, [user, record, pushToast, checkWeek, checkLevels]);
 
+  /** Fin d'une série "Geschlechter" : autant de gems que de bonnes réponses. */
+  const genresFinished = useCallback(async (correct) => {
+    if (!user) {
+      pushToast('ok', `${signed(correct)} 💎 Geschlechter (nicht gespeichert)`);
+      return;
+    }
+    try {
+      const real = await record('genres', `genres:${Date.now()}`, correct, toDay());
+      if (real !== null) pushToast('ok', `${signed(real)} 💎 Geschlechter`);
+      await checkLevels();
+    } catch (e) {
+      pushToast('error', `Gems : ${e.message}`);
+    }
+  }, [user, record, pushToast, checkLevels]);
+
   const value = useMemo(() => {
     const revisionDays = events.filter((e) => e.kind === 'revision').map((e) => e.day);
     return {
@@ -175,8 +190,9 @@ export function GemsProvider({ children }) {
       closeLevel: () => setLevelShown(null),
       quizFinished,
       revisionCompleted,
+      genresFinished,
     };
-  }, [events, levels, toasts, levelShown, quizFinished, revisionCompleted]);
+  }, [events, levels, toasts, levelShown, quizFinished, revisionCompleted, genresFinished]);
 
   return <GemsContext.Provider value={value}>{children}</GemsContext.Provider>;
 }
