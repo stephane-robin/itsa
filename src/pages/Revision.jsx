@@ -53,11 +53,6 @@ export default function Revision() {
         </p>
       </div>
       <WeekFlames />
-      {words && words.length > 0 && (
-        <p className="muted center">
-          {seen.size} / {words.length} umgedreht {seen.size === words.length && '✓'}
-        </p>
-      )}
       {error && <p className="error">{error}</p>}
       {!words && !error && <p className="muted">Chargement…</p>}
       {words && (

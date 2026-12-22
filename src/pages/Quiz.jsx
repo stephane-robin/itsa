@@ -158,11 +158,9 @@ export default function Quiz() {
         <img src="/interrogation3.png" alt="point d'interrogation" className="image" />
       </div>
       <section className="quiz-card">
-        <form onSubmit={handleSubmit} className="quiz-answer">
+        <form onSubmit={handleSubmit} className="quiz-answer">   
+          <p className="quiz-fr">{word.french}</p>  
           <div className="quiz-head">
-            <p className="quiz-fr">{word.french}</p>
-            <button ref={buttonRef} type="submit" className="button">Nächste</button>
-          </div>
           <input
             ref={inputRef}
             value={input}
@@ -174,6 +172,8 @@ export default function Quiz() {
             spellCheck="false"
             lang="de"
           />
+          <button ref={buttonRef} type="submit" className="button">Nächste</button>
+          </div>
         </form>
         {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
