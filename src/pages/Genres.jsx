@@ -119,12 +119,16 @@ export default function Genres() {
 
   return (
     <main className="page genres">
-      <div className="progress" aria-label={`Frage ${index + 1} von ${nouns.length}`}>
-        <div className="progress-bar" style={{ width: `${progress}%` }} />
+      <div>
+        <h2 className="card-title center ligne">Geschlechter</h2>
+        <p className="muted center">Bestimme das Geschlecht jedes Wortes.</p>
+        <p className="muted center"><i>Trouve le genre de chacun des mots.</i></p>
+        <div className="lunettes">
+          <img src="/lunettes.png" alt="entrainement" className="image" />
+        </div>
       </div>
-      <p className="muted">
-        Frage {index + 1} / {nouns.length} · {correct} richtig
-      </p>
+      
+      
 
       <section className="genres-card">
         <div className="quiz-head">
@@ -156,7 +160,13 @@ export default function Genres() {
           {feedback && <span className="muted">{word.french}</span>}
         </div>
       </section>
-
+        
+      <div className="progress" aria-label={`Frage ${index + 1} von ${nouns.length}`}>
+        <div className="progress-bar" style={{ width: `${progress}%` }} />
+      </div>
+      <p className="muted">
+        Frage {index + 1} / {nouns.length} · {correct} richtig
+      </p>
       <Link to="/" className="link-button">Aufgeben</Link>
     </main>
   );

@@ -12,6 +12,8 @@ export default function WeekFlames() {
   const count = days.filter((d) => done.has(d)).length;
 
   return (
+          
+
     <div className="week-flames" aria-label={`${count} von 7 Tagen diese Woche bestätigt`}>
       {days.map((day, i) => (
         <span key={day} className={`flame-day ${done.has(day) ? 'lit' : ''} ${day === today ? 'is-today' : ''}`}>
@@ -20,5 +22,6 @@ export default function WeekFlames() {
         </span>
       ))}
     </div>
+    
   );
 }

@@ -16,8 +16,8 @@ export default function PhraseDuJour() {
       {!error && !phrase && <p className="muted">Chargement…</p>}
       {phrase && (
         <>
-          <p className="phrase-de">{phrase.allemand}</p>
-          <p className="phrase-fr">{phrase.francais}</p>
+          <p className="phrase-de today">{phrase.allemand}</p>
+          <p className="phrase-fr center">{phrase.francais}</p>
 
          
         </>

@@ -17,15 +17,19 @@ export default function Dashboard() {
   return (
     <main className="page dashboard">
       <div>
-        <p className="today">{formatGermanDate()}</p>
-        <p className="center">Hallo {user && ` ${nom}`}</p>
+        <p className="center">{formatGermanDate()}</p>
+        <div className="bonjour">
+          <p>Hallo {user && ` ${nom}`}</p>
+          <img src="/lunettes.png" alt="lunettes" className="image" />
+        </div>
+        
       </div>
       <PhraseDuJour />
       <section className="actions">
         {/* RELIER */}
         <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.jpg" alt="entrainement" className="big-image" />
+            <img src="/imgQuiz11.jpeg" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Zuordnen</span>
@@ -36,7 +40,7 @@ export default function Dashboard() {
         {/* GENRES */}
         <Link to="/genres" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz8.png" alt="quiz" className="big-image" />
+            <img src="/imgQuiz10.jpeg" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Geschlechter</span>
@@ -47,7 +51,7 @@ export default function Dashboard() {
         {/* COMPLETER */}
         <Link to="/ausfuellen" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz9.png" alt="quiz" className="big-image" />
+            <img src="/imgQuiz8.png" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Ausfüllen</span>
@@ -58,7 +62,7 @@ export default function Dashboard() {
         {/* REVISION */}
         <Link to="/revision" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.jpg" alt="révision" className="big-image" />
+            <img src="/imgQuiz9.png" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Wiederholung</span>

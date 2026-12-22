@@ -118,8 +118,12 @@ export default function Training() {
   return (
     <main className="page training">
       <div>
-        <p className="muted">Verbinde jedes französische Wort mit seiner deutschen Übersetzung.</p>
-        <p className="muted"><i>Relie chaque mot français à sa traduction allemande.</i></p>
+        <h2 className="card-title center ligne">Zuordnen</h2>
+        <p className="muted center">Verbinde jedes französische Wort mit seiner deutschen Übersetzung.</p>
+        <p className="muted center"><i>Relie chaque mot français à sa traduction allemande.</i></p>
+      </div>
+      <div className="lunettes">
+        <img src="/lunettes.png" alt="entrainement" className="image" />
       </div>
 
       {error && <p className="error">{error}</p>}
@@ -147,11 +151,7 @@ export default function Training() {
           )}
         </>
       )}
-
-      <div className="row row-center">
-        <button className="button" onClick={load}>Neue Reihe</button>
-        <Link to="/" className="button">Dashboard</Link>
-      </div>
+      <Link to="/" className="link-button">Aufgeben</Link>
     </main>
   );
 }

@@ -44,15 +44,20 @@ export default function Revision() {
 
   return (
     <main className="page revision">
+            <WeekFlames />
+
       <div className="space-between">
-        <p className="muted">
+        <p className="muted center">
           Klicke auf ein Wort, um seine Übersetzung zu sehen.
         </p>
-        <p className="muted">
+        <p className="muted center">
           <i>Clique sur un mot pour voir sa traduction</i>
         </p>
+        <div className="lunettes">
+          <img src="/lunettes.png" alt="entrainement" className="image" />
+        </div>
       </div>
-      <WeekFlames />
+          
       {error && <p className="error">{error}</p>}
       {!words && !error && <p className="muted">Chargement…</p>}
       {words && (
@@ -62,10 +67,10 @@ export default function Revision() {
           ))}
         </div>
       )}
-      <div className="row row-center">
+      <div className="center">
         <button className="button" onClick={load}>Neue Reihe</button>
-        <Link to="/" className="button">Dashboard</Link>
-      </div>
+      </div>  
+      <Link to="/" className="link-button">Aufgeben</Link>
     </main>
   );
 }

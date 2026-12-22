@@ -140,12 +140,15 @@ export default function Completion() {
 
   return (
     <main className="page completion">
-      <div className="progress" aria-label={`Frage ${index + 1} von ${questions.length}`}>
-        <div className="progress-bar" style={{ width: `${progress}%` }} />
+      <div>
+        <h2 className="card-title center ligne">Ausfüllen</h2>
+        <p className="muted center">Ergänze die Wörter.</p>
+        <p className="muted center"><i>Complète les mots.</i></p>
+        <div className="lunettes">
+          <img src="/lunettes.png" alt="entrainement" className="image" />
+        </div>
       </div>
-      <p className="muted">
-        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
-      </p>
+      
       <section className="quiz-card">
         <form onSubmit={handleSubmit} className="quiz-answer">
           <p className="quiz-fr">{word.french}</p>
@@ -175,6 +178,12 @@ export default function Completion() {
           )}
         </div>
       </section>
+      <div className="progress" aria-label={`Frage ${index + 1} von ${questions.length}`}>
+        <div className="progress-bar" style={{ width: `${progress}%` }} />
+      </div>
+      <p className="muted">
+        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
+      </p>
       <Link to="/" className="link-button">Aufgeben</Link>
     </main>
   );
