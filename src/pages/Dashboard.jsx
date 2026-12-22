@@ -22,21 +22,43 @@ export default function Dashboard() {
       </div>
       <PhraseDuJour />
       <section className="actions">
-        {/* ENTRAINEMENT */}
+        {/* RELIER */}
         <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/training6.png" alt="entrainement" className="big-image" />
+            <img src="/imgQuiz7.jpg" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Ausbildung</span>
+            <span className="big-title">Zuordnen</span>
             <span className="big-sub">{REVISION_SIZE} Wörter zum Verbinden</span>
             <span className="big-sub"><i>{REVISION_SIZE} mots à relier</i></span>
+          </span>
+        </Link>
+        {/* GENRES */}
+        <Link to="" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+          <span className="big-media">
+            <img src="/imgQuiz7.jpg" alt="quiz" className="big-image" />
+          </span>
+          <span className="big-body">
+            <span className="big-title">Geschlechter</span>
+            <span className="big-sub">{QUIZ_SIZE} Geschlechter zu finden</span>
+            <span className="big-sub"><i>{REVISION_SIZE} genres à trouver</i></span>
+          </span>
+        </Link>
+        {/* COMPLETER */}
+        <Link to="" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+          <span className="big-media">
+            <img src="/imgQuiz7.jpg" alt="quiz" className="big-image" />
+          </span>
+          <span className="big-body">
+            <span className="big-title">Ausfüllen</span>
+            <span className="big-sub">{QUIZ_SIZE} Wörter zum Ausfüllen</span>
+            <span className="big-sub"><i>{REVISION_SIZE} mots à compléter</i></span>
           </span>
         </Link>
         {/* REVISION */}
         <Link to="/revision" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgRevision.png" alt="révision" className="big-image" />
+            <img src="/imgQuiz7.jpg" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Wiederholung</span>
