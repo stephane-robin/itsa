@@ -47,7 +47,7 @@ export default function Dashboard() {
         {/* QUIZ */}
         <Link to="/quiz" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz6.jpg" alt="quiz" className="big-image" />
+            <img src="/imgQuiz7.jpg" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Quiz</span>
