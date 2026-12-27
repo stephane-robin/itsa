@@ -46,7 +46,7 @@ export default function WordForm() {
   if (!user) {
     return (
       <section className="card locked">
-        <h2 className="card-title">Neues Wort <span className="premium">premium</span></h2>
+        <h2 className="card-title">Nouveau mot <span className="premium">premium</span></h2>
         <p className="muted">🔒 Anmelden um neue Wörter hinzuzufügen.</p>
         <Link to="/login" className="button">Anmelden</Link>
       </section>
@@ -55,7 +55,7 @@ export default function WordForm() {
 
   return (
     <section className="card">
-      <h2 className="card-title">Neues Wort <span className="premium">premium</span></h2>
+      <h2 className="card-title">Nouveau mot <span className="premium">premium</span></h2>
       <form className="word-form" onSubmit={handleSubmit}>
         <p className="hint">
           Beginne bei einem reinen Nomen mit <b>le</b> oder <b>la</b> in Kleinbuchstaben.
@@ -85,7 +85,7 @@ export default function WordForm() {
             {preview && <GenderPill word={{ german: preview.word, ...preview }} size="m" />}
           </span>
           <button type="submit" className="button" disabled={!canSave}>
-            {saving ? 'Enregistrement…' : 'Speichern'}
+            {saving ? 'Enregistrement…' : 'Enregistrer'}
           </button>
         </div>
 

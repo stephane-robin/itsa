@@ -2,7 +2,7 @@ export default function Footer() {
 
   return (
     <footer>
-        <p className="pied">mon-cairn - S. Robin 2026</p>
+        <p className="pied">mon-cairn - S. Robin</p>
     </footer>
   );
 }

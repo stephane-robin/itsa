@@ -141,7 +141,7 @@ export default function Completion() {
   return (
     <main className="page completion">
       <div>
-        <h2 className="card-title center ligne">Ausfüllen</h2>
+        <h2 className="card-title center ligne">Compléter</h2>
         <p className="muted center">Ergänze die Wörter.</p>
         <p className="muted center"><i>Complète les mots.</i></p>
         <div className="lunettes">
@@ -166,7 +166,7 @@ export default function Completion() {
               spellCheck="false"
               lang="de"
             />
-            <button ref={buttonRef} type="submit" className="button">Nächste</button>
+            <button ref={buttonRef} type="submit" className="button">Suivant</button>
           </div>
         </form>
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
@@ -182,9 +182,9 @@ export default function Completion() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
+        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) correcte(s)
       </p>
-      <Link to="/" className="link-button">Aufgeben</Link>
+      <Link to="/" className="link-button">Abandonner</Link>
     </main>
   );
 }

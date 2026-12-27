@@ -23,7 +23,7 @@ export default function GemsOverlay() {
         <div className="level-overlay" role="dialog" aria-modal="true" aria-labelledby="level-title">
           <div className="level-card">
             <Coin level={levelShown} size={150} />
-            <p className="card-title">Neues Niveau erreicht</p>
+            <p className="card-title">Nouveau niveau atteint</p>
             <h2 id="level-title" className="level-name" style={{ color: levelShown.color }}>
               {levelShown.label}
             </h2>

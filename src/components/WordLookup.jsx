@@ -34,7 +34,7 @@ export default function WordLookup() {
 
   return (
     <section className="card">
-      <h2 className="card-title">Wort suchen</h2>
+      <h2 className="card-title">Cherche un mot</h2>
       <form className="word-form" onSubmit={handleSubmit}>
         <p className="hint">
           Suche ein französisches Wort in der Datenbank. Beginne bei einem reinen Nomen mit <b>le</b> oder <b>la</b> in Kleinbuchstaben.
@@ -67,7 +67,7 @@ export default function WordLookup() {
         )}
         </span>
           <button type="submit" className="button" disabled={!canSearch}>
-            {searching ? '…' : 'Suchen'}
+            {searching ? '…' : 'Chercher'}
           </button>
         </div>
       </form>

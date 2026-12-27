@@ -118,7 +118,7 @@ export default function Training() {
   return (
     <main className="page training">
       <div>
-        <h2 className="card-title center ligne">Zuordnen</h2>
+        <h2 className="card-title center ligne">Relier</h2>
         <p className="muted center">Verbinde jedes französische Wort mit seiner deutschen Übersetzung.</p>
         <p className="muted center"><i>Relie chaque mot français à sa traduction allemande.</i></p>
       </div>
@@ -140,7 +140,7 @@ export default function Training() {
             />
           </div>
           <p className="muted">
-            Runde {roundIndex + 1} / {rounds.length} · {mistakes} Fehler
+            tour {roundIndex + 1} / {rounds.length} · {mistakes} erreur(s)
           </p>
           <div className="match-grid">
             <div className="match-col-fr">
@@ -150,7 +150,7 @@ export default function Training() {
               {round.german.map((w) => renderCell('de', w))}
             </div>
           </div>
-          {roundDone && !finished && <p className="center match-done">✓ Runde geschafft!</p>}
+          {roundDone && !finished && <p className="center match-done">✓ Tour terminé !</p>}
           {finished && (
             <p className="center match-done">
               ✓ Fertig! {rounds.reduce((n, r) => n + r.french.length, 0)} Paare gefunden, {mistakes} Fehler.
@@ -158,7 +158,7 @@ export default function Training() {
           )}
         </>
       )}
-      <Link to="/" className="link-button">Aufgeben</Link>
+      <Link to="/" className="link-button">Abandonner</Link>
     </main>
   );
 }

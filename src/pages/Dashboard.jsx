@@ -7,6 +7,7 @@ import { formatGermanDate } from '../domain/dates.js';
 import WordLookup from '../components/WordLookup.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import FlagBrush from '../components/FlagBrush.jsx';
+import WeekFlames from '../components/WeekFlames.jsx';
 
 export default function Dashboard() {
   const { words } = useStats();
@@ -25,6 +26,7 @@ export default function Dashboard() {
         
       </div>
       <PhraseDuJour />
+       <WeekFlames />
       <section className="actions">
         {/* RELIER */}
         <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
@@ -32,7 +34,7 @@ export default function Dashboard() {
             <img src="/imgQuiz11.jpeg" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Zuordnen</span>
+            <span className="big-title">Relier</span>
             <span className="big-sub">{REVISION_SIZE} Wörter zum Verbinden</span>
             <span className="big-sub"><i>{REVISION_SIZE} mots à relier</i></span>
           </span>
@@ -43,7 +45,7 @@ export default function Dashboard() {
             <img src="/imgQuiz10.jpeg" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Geschlechter</span>
+            <span className="big-title">Genres</span>
             <span className="big-sub">{QUIZ_SIZE} Geschlechter zu finden</span>
             <span className="big-sub"><i>{REVISION_SIZE} genres à trouver</i></span>
           </span>
@@ -54,7 +56,7 @@ export default function Dashboard() {
             <img src="/imgQuiz8.png" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Ausfüllen</span>
+            <span className="big-title">Compléter</span>
             <span className="big-sub">{QUIZ_SIZE} Wörter zum Ausfüllen</span>
             <span className="big-sub"><i>{REVISION_SIZE} mots à compléter</i></span>
           </span>
@@ -65,7 +67,7 @@ export default function Dashboard() {
             <img src="/imgQuiz9.png" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Wiederholung</span>
+            <span className="big-title">Réviser</span>
             <span className="big-sub">{REVISION_SIZE} Wörter zum Umdrehen</span>
             <span className="big-sub"><i>{REVISION_SIZE} mots à retourner</i></span>
           </span>

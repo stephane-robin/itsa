@@ -33,13 +33,13 @@ export default function Header() {
         <Link
           to="/login"
           className={`login-link ${user ? 'connected' : ''}`}
-          title={user ? `Angemeldet : ${user.email}` : 'Abmelden'}
-          aria-label={user ? 'Compte (connecté)' : 'Abmelden'}
+          title={user ? `Connecté : ${user.email}` : 'Déconnexion'}
+          aria-label={user ? 'Compte (connecté)' : 'Déconnexion'}
         >
           <UserIcon connected={Boolean(user)} />
         </Link>
         <div className="global-score" title="Réussite globale sur tous les quiz">
-          <span className="global-label">Erfolg</span>
+          <span className="global-label">Résultats</span>
           <span className="global-value">{formatPercent(global)}</span>
           <span className="global-gems" title={level ? `${total} Gems · Niveau ${level.label}` : `${total} Gems`}>
             <DiamondIcon /> {total.toLocaleString('de-DE')}

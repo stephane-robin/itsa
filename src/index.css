@@ -299,21 +299,22 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding-left:10px;
   padding-right:10px;
 }
 .quiz-head .quiz-fr { text-align: left; }
 .quiz-answer input { font-size: 1rem; }
-.feedback {
+.feedback { 
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
   min-height: 48px; /* place reservee : rien ne bouge a l'affichage de la reponse */
-  padding: 12px 14px 12px 14px;
+  padding: 12px 0px 12px 10px;
   border-radius: 10px;
   font-weight: 600;
 }
+.feedback .button { margin-left: auto; }   /* le bouton reste toujours colle a droite */
 .feedback.ok {color: var(--ok); }
 .feedback.ko {color: var(--ko); }
 .score { font-size: 56px; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
@@ -335,6 +336,7 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   justify-content: space-between; /* mot allemand à gauche, Richtig/Falsch à droite */
   align-items: center;            /* centrés verticalement */
   flex: 1;                        /* occupe toute la largeur de la zone .feedback */
+  padding-right:10px;
 }
 
 
@@ -531,7 +533,7 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
 @keyframes gem-out { to   { opacity: 0; transform: translateY(-12px); } }
 
 /* flammes de la semaine (page Révision) */
-.week-flames { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.week-flames { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;margin-bottom:40px; }
 .flame-day { display: grid; justify-items: center; gap: 2px; font-size: 0.75rem; }
 .flame { font-size: 1.5rem; filter: grayscale(1); opacity: 0.25; }
 .flame-day.lit .flame { filter: none; opacity: 1; }

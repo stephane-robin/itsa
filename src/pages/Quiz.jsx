@@ -172,7 +172,7 @@ export default function Quiz() {
             spellCheck="false"
             lang="de"
           />
-          <button ref={buttonRef} type="submit" className="button">Nächste</button>
+          <button ref={buttonRef} type="submit" className="button">Suivant</button>
           </div>
         </form>
         {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
@@ -180,7 +180,7 @@ export default function Quiz() {
           {feedback && (
             <div className="feedback-row">
               <GenderPill word={word} />
-              <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>
+              <span>{feedback.ok ? '✓ Réponse correcte !' : '✗ Réponses fausses'}</span>
             </div>
           )}
         </div>
@@ -189,9 +189,9 @@ export default function Quiz() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Frage {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} richtig
+        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) correcte(s)
       </p>
-      <Link to="/" className="link-button">Aufgeben</Link>
+      <Link to="/" className="link-button">Abandonner</Link>
     </main>
   );
 }

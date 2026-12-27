@@ -120,7 +120,7 @@ export default function Genres() {
   return (
     <main className="page genres">
       <div>
-        <h2 className="card-title center ligne">Geschlechter</h2>
+        <h2 className="card-title center ligne">Genres</h2>
         <p className="muted center">Bestimme das Geschlecht jedes Wortes.</p>
         <p className="muted center"><i>Trouve le genre de chacun des mots.</i></p>
         <div className="lunettes">
@@ -135,9 +135,7 @@ export default function Genres() {
           <p className="genres-word" lang="de">
             {feedback ? <GenderPill word={word} /> : word.german}
           </p>
-          <button ref={nextRef} type="button" className="button" onClick={next} disabled={!feedback}>
-            Nächste
-          </button>
+          <p className="muted">{word.french}</p>
         </div>
 
         <div className="article-buttons">
@@ -156,8 +154,10 @@ export default function Genres() {
 
         {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
-          {feedback && <span>{feedback.ok ? '✓ Richtig !' : '✗ Falsch'}</span>}
-          {feedback && <span className="muted">{word.french}</span>}
+          {feedback && <span>{feedback.ok ? '✓ Réponse correcte !' : '✗ Réponse fausse'}</span>}
+          <button ref={nextRef} type="button" className="button" onClick={next} disabled={!feedback}>
+            Suivant
+          </button>
         </div>
       </section>
         
@@ -165,9 +165,9 @@ export default function Genres() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Frage {index + 1} / {nouns.length} · {correct} richtig
+        Question {index + 1} / {nouns.length} · {correct} réponse(s) correcte(s)
       </p>
-      <Link to="/" className="link-button">Aufgeben</Link>
+      <Link to="/" className="link-button">Abandonner</Link>
     </main>
   );
 }

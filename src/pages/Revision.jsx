@@ -44,8 +44,8 @@ export default function Revision() {
 
   return (
     <main className="page revision">
-      <WeekFlames />
       <div>
+        <h2 className="card-title center ligne">Réviser</h2>
         <p className="muted center">
           Klicke auf ein Wort, um seine Übersetzung zu sehen.
         </p>
@@ -67,9 +67,9 @@ export default function Revision() {
         </div>
       )}
       <div className="center">
-        <button className="button" onClick={load}>Neue Reihe</button>
+        <button className="button" onClick={load}>Nouvelle série</button>
       </div>  
-      <Link to="/" className="link-button">Aufgeben</Link>
+      <Link to="/" className="link-button">Abandonner</Link>
     </main>
   );
 }
