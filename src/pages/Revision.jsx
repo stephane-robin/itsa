@@ -69,7 +69,7 @@ export default function Revision() {
       <div className="center">
         <button className="button" onClick={load}>Nouvelle série</button>
       </div>  
-      <Link to="/" className="link-button">Abandonner</Link>
+      <Link to="/" className="link-button">Dashboard</Link>
     </main>
   );
 }

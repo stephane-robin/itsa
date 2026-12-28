@@ -315,8 +315,8 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   font-weight: 600;
 }
 .feedback .button { margin-left: auto; }   /* le bouton reste toujours colle a droite */
-.feedback.ok {color: var(--ok); }
-.feedback.ko {color: var(--ko); }
+.feedback.ok {color: var(--ok);font-weight:800 }
+.feedback.ko {color: var(--ko); font-weight:800}
 .score { font-size: 56px; font-weight: 800; margin: 0; font-variant-numeric: tabular-nums; }
 .score.good { color: #27e627; }
 .score.mid { color: var(--ok); }
@@ -532,14 +532,14 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
 @keyframes gem-in  { from { opacity: 0; transform: translateY(-12px); } }
 @keyframes gem-out { to   { opacity: 0; transform: translateY(-12px); } }
 
-/* flammes de la semaine (page Révision) */
+/* flammes de la semaine */
 .week-flames { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;margin-bottom:40px; }
 .flame-day { display: grid; justify-items: center; gap: 2px; font-size: 0.75rem; }
 .flame { font-size: 1.5rem; filter: grayscale(1); opacity: 0.25; }
 .flame-day.lit .flame { filter: none; opacity: 1; }
 .flame-day.is-today .flame-label { color: var(--accent); font-weight: 700; }
 
-/* page "niveau atteint" */
+/* page niveau atteint */
 .level-overlay {
   position: fixed;
   inset: 0;

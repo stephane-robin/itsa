@@ -167,7 +167,7 @@ export default function Genres() {
       <p className="muted">
         Question {index + 1} / {nouns.length} · {correct} réponse(s) correcte(s)
       </p>
-      <Link to="/" className="link-button">Abandonner</Link>
+      <Link to="/" className="link-button">Dashboard</Link>
     </main>
   );
 }

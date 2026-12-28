@@ -122,7 +122,7 @@ export default function Quiz() {
           <h2 className="card-title">Ergebnis</h2>
           <p className={`score ${score >= 80 ? 'good' : score >= 60 ? 'mid' : 'low'}`}>{formatPercent(score)}</p>
           <p className="muted">
-            {correct} richtige Antworten von {answers.length}
+            {correct} réponses justes sur {answers.length}
           </p>
           {!user && <p className="muted">Score non enregistré : tu n'es pas connecté.</p>}
           {error && <p className="error">{error}</p>}
@@ -180,7 +180,7 @@ export default function Quiz() {
           {feedback && (
             <div className="feedback-row">
               <GenderPill word={word} />
-              <span>{feedback.ok ? '✓ Réponse correcte !' : '✗ Réponses fausses'}</span>
+              <span>{feedback.ok ? '✓ Réponse juste' : '✗ Réponse fausse'}</span>
             </div>
           )}
         </div>
@@ -189,9 +189,9 @@ export default function Quiz() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) correcte(s)
+        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) juste(s)
       </p>
-      <Link to="/" className="link-button">Abandonner</Link>
+      <Link to="/" className="link-button">Dashboard</Link>
     </main>
   );
 }
