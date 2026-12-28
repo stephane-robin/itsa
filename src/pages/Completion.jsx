@@ -150,7 +150,7 @@ export default function Completion() {
         <p className="muted center">Ergänze die Wörter.</p>
         <p className="muted center"><i>Complète les mots.</i></p>
         <div className="lunettes">
-          <img src="/lunettes.png" alt="entrainement" className="image" />
+          <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>
       </div>
       

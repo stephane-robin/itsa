@@ -21,7 +21,7 @@ export default function Dashboard() {
         <p className="center">{formatGermanDate()}</p>
         <div className="bonjour">
           <p>Hallo {user && ` ${nom}`}</p>
-          <img src="/lunettes.png" alt="lunettes" className="image" />
+          <img src="/lunettes.webp" alt="lunettes" className="image" />
         </div>
         
       </div>
@@ -31,7 +31,7 @@ export default function Dashboard() {
         {/* RELIER */}
         <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz11.jpeg" alt="entrainement" className="big-image" />
+            <img src="/imgQuiz11.webp" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Relier</span>
@@ -42,7 +42,7 @@ export default function Dashboard() {
         {/* GENRES */}
         <Link to="/genres" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz10.jpeg" alt="quiz" className="big-image" />
+            <img src="/imgQuiz10.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Genres</span>
@@ -53,7 +53,7 @@ export default function Dashboard() {
         {/* COMPLETER */}
         <Link to="/ausfuellen" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz8.png" alt="quiz" className="big-image" />
+            <img src="/imgQuiz8.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Compléter</span>
@@ -64,7 +64,7 @@ export default function Dashboard() {
         {/* REVISION */}
         <Link to="/revision" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz9.png" alt="révision" className="big-image" />
+            <img src="/imgQuiz9.webp" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Réviser</span>
@@ -75,7 +75,7 @@ export default function Dashboard() {
         {/* QUIZ */}
         <Link to="/quiz" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.jpg" alt="quiz" className="big-image" />
+            <img src="/imgQuiz7.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Quiz</span>

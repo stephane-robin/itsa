@@ -135,7 +135,7 @@ export default function Training() {
         <p className="muted center"><i>Relie chaque mot français à sa traduction allemande.</i></p>
       </div>
       <div className="lunettes">
-        <img src="/lunettes.png" alt="entrainement" className="image" />
+        <img src="/lunettes.webp" alt="entrainement" className="image" />
       </div>
 
       {error && <p className="error">{error}</p>}

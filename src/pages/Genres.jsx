@@ -125,7 +125,7 @@ export default function Genres() {
         <p className="muted center">Bestimme das Geschlecht jedes Wortes.</p>
         <p className="muted center"><i>Trouve le genre de chacun des mots.</i></p>
         <div className="lunettes">
-          <img src="/lunettes.png" alt="entrainement" className="image" />
+          <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>
       </div>
       

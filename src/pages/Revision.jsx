@@ -54,7 +54,7 @@ export default function Revision() {
           <i>Clique sur un mot pour voir sa traduction</i>
         </p>
         <div className="lunettes">
-          <img src="/lunettes.png" alt="entrainement" className="image" />
+          <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>
       </div>
           
