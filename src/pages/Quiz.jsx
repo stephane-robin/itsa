@@ -8,6 +8,7 @@ import { formatPercent } from '../domain/stats.js';
 import { useStats } from '../context/StatsContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useGems } from '../context/GemsContext.jsx';
+import { quizGems } from '../domain/gems.js';
 import GenderPill from '../components/GenderPill.jsx';
 import { celebrationFor } from '../domain/celebration.js';
 import { launchConfetti, launchFireworks } from '../components/celebrate.js';
@@ -15,7 +16,7 @@ import { launchConfetti, launchFireworks } from '../components/celebrate.js';
 export default function Quiz() {
   const { refresh, global } = useStats();
   const { user } = useAuth();
-  const { quizFinished } = useGems();
+  const { finishActivity } = useGems();
   const [questions, setQuestions] = useState(null);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -88,15 +89,15 @@ export default function Quiz() {
     }
     setFinished(true);
     const correct = answers.filter((a) => a.ok).length;
-    const score = percentage(correct, answers.length);
     if (!user) {
-      quizFinished(score, null); // non connecté : gems annoncés par un toast, rien n'est enregistré
+      // non connecté : gems et flamme annoncés par un toast, rien n'est enregistré
+      finishActivity({ activity: 'quiz', gems: quizGems(correct) });
       return;
     }
     try {
       const saved = await saveResult(correct, answers.length);
       refresh();
-      quizFinished(score, saved.id);
+      finishActivity({ activity: 'quiz', gems: quizGems(correct), key: `quiz:${saved.id}` });
     } catch (e) {
       setError(`Le résultat n'a pas pu être enregistré : ${e.message}`);
     }

@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listWords } from '../services/wordsService.js';
 import { buildRounds, isMatch } from '../domain/training.js';
 import { formatGerman } from '../domain/gender.js';
 import GenderPill from '../components/GenderPill.jsx';
+import { useGems } from '../context/GemsContext.jsx';
+import { trainingGems } from '../domain/gems.js';
 
 const NEXT_ROUND_DELAY = 1200; // pause avant la manche suivante (ms)
 
@@ -14,6 +16,8 @@ export default function Training() {
   const [matched, setMatched] = useState({ fr: new Set(), de: new Set() });
   const [wrong, setWrong] = useState(null); // { fr: id, de: id } : paire rouge en attente
   const [mistakes, setMistakes] = useState(0);
+  const { finishActivity } = useGems();
+  const rewarded = useRef(false);
   const [error, setError] = useState(null);
 
   async function load() {
@@ -21,6 +25,7 @@ export default function Training() {
     setError(null);
     setRoundIndex(0);
     setMistakes(0);
+    rewarded.current = false;
     resetRound();
     try {
       setRounds(buildRounds(await listWords()));
@@ -43,6 +48,13 @@ export default function Training() {
   const roundDone = Boolean(round) && matched.fr.size === round.french.length;
   const isLastRound = rounds && roundIndex === rounds.length - 1;
   const finished = roundDone && isLastRound;
+
+  // Fin de l'activité : 5 gems par tour, moins le nombre d'erreurs (une seule fois par série)
+  useEffect(() => {
+    if (!finished || rewarded.current) return;
+    rewarded.current = true;
+    finishActivity({ activity: 'training', gems: trainingGems(rounds.length, mistakes) });
+  }, [finished, rounds, mistakes, finishActivity]);
 
   // Manche terminée : on passe automatiquement à la suivante
   useEffect(() => {

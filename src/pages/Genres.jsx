@@ -5,12 +5,13 @@ import { pickNouns, isRightArticle, ARTICLES } from '../domain/genres.js';
 import { percentage } from '../domain/quiz.js';
 import { formatPercent } from '../domain/stats.js';
 import { useGems } from '../context/GemsContext.jsx';
+import { correctAnswerGems } from '../domain/gems.js';
 import GenderPill from '../components/GenderPill.jsx';
 
 const ARTICLE_COLOR = { der: 'red', die: 'yellow', das: 'black' };
 
 export default function Genres() {
-  const { genresFinished } = useGems();
+  const { finishActivity } = useGems();
   const [nouns, setNouns] = useState(null);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState([]); // { word, given, ok }
@@ -44,8 +45,8 @@ export default function Genres() {
   useEffect(() => {
     if (!finished || rewarded.current) return;
     rewarded.current = true;
-    genresFinished(correct);
-  }, [finished, correct, genresFinished]);
+    finishActivity({ activity: 'genres', gems: correctAnswerGems(correct) });
+  }, [finished, correct, finishActivity]);
 
   // Réponse affichée : le focus va sur "Nächste" (Entrée = nom suivant)
   useEffect(() => {

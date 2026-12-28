@@ -5,6 +5,8 @@ import { buildCompletion, isCompleted, MIN_LETTERS, GAP } from '../domain/comple
 import { percentage } from '../domain/quiz.js';
 import { formatPercent } from '../domain/stats.js';
 import GenderPill from '../components/GenderPill.jsx';
+import { useGems } from '../context/GemsContext.jsx';
+import { correctAnswerGems } from '../domain/gems.js';
 
 /**
  * "Ausfüllen" : sur le modèle du quiz, le mot français est affiché et le mot
@@ -32,6 +34,7 @@ function PatternCells({ article, pattern }) {
 }
 
 export default function Completion() {
+  const { finishActivity } = useGems();
   const [questions, setQuestions] = useState(null);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -78,6 +81,8 @@ export default function Completion() {
         setFeedback(null);
       } else {
         setFinished(true);
+        // fin de l'activité : 1 gem par bonne réponse
+        finishActivity({ activity: 'completion', gems: correctAnswerGems(answers.filter((a) => a.ok).length) });
       }
       return;
     }

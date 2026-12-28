@@ -5,6 +5,7 @@ import { pickRandom, REVISION_SIZE } from '../domain/quiz.js';
 import RevisionCard from '../components/RevisionCard.jsx';
 import WeekFlames from '../components/WeekFlames.jsx';
 import { useGems } from '../context/GemsContext.jsx';
+import { REVISION_GEMS } from '../domain/gems.js';
 
 export default function Revision() {
   const [words, setWords] = useState(null);
@@ -12,7 +13,7 @@ export default function Revision() {
   const [round, setRound] = useState(0);
   const [seen, setSeen] = useState(new Set()); // cartes déjà retournées dans cette série
   const completedRound = useRef(null);
-  const { revisionCompleted } = useGems();
+  const { finishActivity } = useGems();
 
   async function load() {
     setWords(null);
@@ -35,8 +36,8 @@ export default function Revision() {
     if (!words || words.length === 0 || seen.size < words.length) return;
     if (completedRound.current === round) return;
     completedRound.current = round;
-    revisionCompleted();
-  }, [seen, words, round, revisionCompleted]);
+    finishActivity({ activity: 'revision', gems: REVISION_GEMS });
+  }, [seen, words, round, finishActivity]);
 
   function handleFirstFlip(id) {
     setSeen((s) => new Set(s).add(id));
