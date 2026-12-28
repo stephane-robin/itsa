@@ -265,6 +265,12 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
 .big-title { color:var(--ink);font-size: 1.1rem; text-transform: uppercase;font-size:0.75rem;letter-spacing:0.1em;font-weight:600;}
 .big-sub { font-size: 0.9rem; }
 
+.bas-revision { 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
 
 /* === GENRE DES MOTS ============================== */
 
@@ -587,7 +593,8 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
   background: var(--blanc);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 8px 10px;
+  padding: 8px 5px;
+  font-size:1.1rem;
   min-height: 56px;
   cursor: pointer;
   text-align: center;
@@ -677,3 +684,19 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
   .slots { grid-template-columns: repeat(var(--n), minmax(0, 1.35em)); }
   .slot { height: 1.8em; font-size: 0.95rem; border-radius: 6px; }
 }
+
+/* === MUSIQUE D'AMBIANCE (footer) === */
+.pied-music { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.music-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--blanc);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.music-toggle:hover, .music-toggle.on { color: var(--accent); border-color: var(--accent); }

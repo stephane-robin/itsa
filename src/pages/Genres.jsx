@@ -129,8 +129,6 @@ export default function Genres() {
         </div>
       </div>
       
-      
-
       <section className="genres-card">
         <div className="quiz-head">
           <p className="genres-word" lang="de">
@@ -168,7 +166,9 @@ export default function Genres() {
       <p className="muted">
         Question {index + 1} / {nouns.length} · {correct} réponse(s) correcte(s)
       </p>
-      <Link to="/" className="link-button">Dashboard</Link>
+      <div className="center">
+        <Link to="/" className="button">Dashboard</Link>
+      </div>
     </main>
   );
 }

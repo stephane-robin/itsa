@@ -192,7 +192,9 @@ export default function Quiz() {
       <p className="muted">
         Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) juste(s)
       </p>
-      <Link to="/" className="link-button">Dashboard</Link>
+      <div className="center">
+        <Link to="/" className="button">Dashboard</Link>
+      </div>
     </main>
   );
 }

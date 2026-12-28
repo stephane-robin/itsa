@@ -189,7 +189,9 @@ export default function Completion() {
       <p className="muted">
         Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) correcte(s)
       </p>
-      <Link to="/" className="link-button">Dashboard</Link>
+      <div className="center">
+        <Link to="/" className="button">Dashboard</Link>
+      </div>
     </main>
   );
 }

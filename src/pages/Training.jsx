@@ -170,7 +170,9 @@ export default function Training() {
           )}
         </>
       )}
-      <Link to="/" className="link-button">Abandonner</Link>
+      <div className="center">
+        <Link to="/" className="button">Dashboard</Link>
+      </div>
     </main>
   );
 }
