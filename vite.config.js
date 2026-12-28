@@ -19,7 +19,7 @@ export default defineConfig({
         scope: '/',
         display: 'standalone', // plein écran, sans la barre d'adresse
         background_color: '#f9f9f9', // écran de démarrage (= --bg)
-        theme_color: '#20b4b9', // barre du téléphone (= --accent)
+        theme_color: '#ffffff', // barre du téléphone (= --accent)
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
