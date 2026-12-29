@@ -31,7 +31,7 @@ export default function Dashboard() {
         {/* RELIER */}
         <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz11.webp" alt="entrainement" className="big-image" />
+            <img src="/imgQuiz7.webp" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Relier</span>
@@ -42,7 +42,7 @@ export default function Dashboard() {
         {/* GENRES */}
         <Link to="/genres" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz10.webp" alt="quiz" className="big-image" />
+            <img src="/imgQuiz12.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Genres</span>
@@ -72,10 +72,21 @@ export default function Dashboard() {
             <span className="big-sub"><i>{REVISION_SIZE} mots à retourner</i></span>
           </span>
         </Link>
+        {/* CROISES */}
+        <Link to="/croises" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+          <span className="big-media">
+            <img src="/imgQuiz11.webp" alt="révision" className="big-image" />
+          </span>
+          <span className="big-body">
+            <span className="big-title">Mots croisés</span>
+            <span className="big-sub">10 Kreuzworträtsel zum Lösen </span>
+            <span className="big-sub"><i>10 mots croisés à trouver</i></span>
+          </span>
+        </Link>
         {/* QUIZ */}
         <Link to="/quiz" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.webp" alt="quiz" className="big-image" />
+            <img src="/imgQuiz10.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Quiz</span>
