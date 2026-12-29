@@ -8,6 +8,7 @@ import WordLookup from '../components/WordLookup.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import FlagBrush from '../components/FlagBrush.jsx';
 import WeekFlames from '../components/WeekFlames.jsx';
+import BerlinCard from '../components/BerlinCard.jsx';
 
 export default function Dashboard() {
   const { words } = useStats();
@@ -100,6 +101,7 @@ export default function Dashboard() {
         <WordLookup />
       </div>      
       <WordForm />
+      <BerlinCard />
       {empty && <p className="muted center">Ajoute ton premier mot pour débloquer le quiz et la révision.</p>}
     </main>
   );

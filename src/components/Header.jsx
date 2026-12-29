@@ -26,7 +26,7 @@ export default function Header() {
       <div className="header-left">
         <Link to="/" className="logo">
           itsa
-          <img src="/symbole.png" alt="" className="logo-icon" />
+          <img src="/favicon-64.png" alt="" className="logo-icon" />
         </Link>
       </div>
       <div className="header-right">

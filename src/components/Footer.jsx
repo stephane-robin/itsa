@@ -56,7 +56,10 @@ export default function Footer() {
 
   return (
     <footer>
-      <p className="pied">S. Robin</p>
+      <p className="pied">          
+        <img src="/symbole.png" alt="S.Robin" className="logo-icon" />
+        S. Robin
+      </p>
       <p className="pied pied-music">
         <button
           type="button"
