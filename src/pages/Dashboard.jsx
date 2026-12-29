@@ -29,7 +29,7 @@ export default function Dashboard() {
        <WeekFlames />
       <section className="actions">
         {/* RELIER */}
-        <Link to="/training" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/training" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz7.webp" alt="entrainement" className="big-image" />
           </span>
@@ -40,7 +40,7 @@ export default function Dashboard() {
           </span>
         </Link>
         {/* GENRES */}
-        <Link to="/genres" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/genres" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz12.webp" alt="quiz" className="big-image" />
           </span>
@@ -51,7 +51,7 @@ export default function Dashboard() {
           </span>
         </Link>
         {/* COMPLETER */}
-        <Link to="/ausfuellen" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/ausfuellen" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz8.webp" alt="quiz" className="big-image" />
           </span>
@@ -62,7 +62,7 @@ export default function Dashboard() {
           </span>
         </Link>
         {/* REVISION */}
-        <Link to="/revision" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/revision" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz9.webp" alt="révision" className="big-image" />
           </span>
@@ -73,7 +73,7 @@ export default function Dashboard() {
           </span>
         </Link>
         {/* CROISES */}
-        <Link to="/croises" className={`big-button revision ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/croises" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz11.webp" alt="révision" className="big-image" />
           </span>
@@ -84,7 +84,7 @@ export default function Dashboard() {
           </span>
         </Link>
         {/* QUIZ */}
-        <Link to="/quiz" className={`big-button quiz ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/quiz" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz10.webp" alt="quiz" className="big-image" />
           </span>

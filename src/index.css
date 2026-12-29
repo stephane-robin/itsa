@@ -262,6 +262,9 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   .big-media::after { animation: none; }
 }
 .big-body { display: grid; gap: 2px; padding: 20px; margin:auto;}
+/* largeurs fixes : l'image prend toujours 75 % de la carte, quel que soit le texte */
+.big-media { flex: 0 0 75%; }
+.big-body { flex: 1 1 0; min-width: 0; }
 .big-title { color:var(--ink);font-size: 1.1rem; text-transform: uppercase;font-size:0.75rem;letter-spacing:0.1em;font-weight:600;}
 .big-sub { font-size: 0.9rem; }
 
@@ -409,6 +412,7 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
   .global-value { font-size:0.9rem; }
   .word-form { grid-template-columns: 1fr; }
   .big-button { flex-direction: column; }   /* image au-dessus du texte */
+  .big-media { flex: none; }  /* en colonne, l'image reprend toute la largeur */
   .big-image { height: 180px; }             /* moins haute que les 300px de l'ordinateur */
   .mistakes li { grid-template-columns: 1fr auto; }
   .mistakes .given { display: none; }
