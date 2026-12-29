@@ -173,7 +173,7 @@ export default function Quiz() {
             spellCheck="false"
             lang="de"
           />
-          <button ref={buttonRef} type="submit" className="button">Suivant</button>
+          <button ref={buttonRef} type="submit" className="button">OK</button>
           </div>
         </form>
         {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
@@ -193,7 +193,7 @@ export default function Quiz() {
         Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) juste(s)
       </p>
       <div className="center">
-        <Link to="/" className="button">Dashboard</Link>
+        <Link to="/" className="button">Arrêter</Link>
       </div>
     </main>
   );

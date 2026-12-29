@@ -155,7 +155,7 @@ export default function Genres() {
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
           {feedback && <span>{feedback.ok ? '✓ Réponse correcte !' : '✗ Réponse fausse'}</span>}
           <button ref={nextRef} type="button" className="button" onClick={next} disabled={!feedback}>
-            Suivant
+            Ok
           </button>
         </div>
       </section>
@@ -164,10 +164,10 @@ export default function Genres() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Question {index + 1} / {nouns.length} · {correct} réponse(s) correcte(s)
+        {correct} réponse(s) juste(s)
       </p>
       <div className="center">
-        <Link to="/" className="button">Dashboard</Link>
+        <Link to="/" className="button">Arrêter</Link>
       </div>
     </main>
   );

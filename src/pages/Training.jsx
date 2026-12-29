@@ -144,16 +144,8 @@ export default function Training() {
 
       {round && (
         <>
-                    {/* une manche terminée = un pas de la barre (5 manches -> 20 % chacune) */}
-          <div className="progress" aria-label={`Runde ${roundIndex + 1} von ${rounds.length}`}>
-            <div
-              className="progress-bar"
-              style={{ width: `${((roundIndex + (roundDone ? 1 : 0)) / rounds.length) * 100}%` }}
-            />
-          </div>
-          <p className="muted">
-            tour {roundIndex + 1} / {rounds.length} · {mistakes} erreur(s)
-          </p>
+          {/* une manche terminée = un pas de la barre (5 manches -> 20 % chacune) */}
+          
           <div className="match-grid">
             <div className="match-col-fr">
               {round.french.map((w) => renderCell('fr', w))}
@@ -168,10 +160,19 @@ export default function Training() {
               ✓ Fertig! {rounds.reduce((n, r) => n + r.french.length, 0)} Paare gefunden, {mistakes} Fehler.
             </p>
           )}
+          <div className="progress" aria-label={`Runde ${roundIndex + 1} von ${rounds.length}`}>
+            <div
+              className="progress-bar"
+              style={{ width: `${((roundIndex + (roundDone ? 1 : 0)) / rounds.length) * 100}%` }}
+            />
+          </div>
+          <p className="muted">
+            {mistakes} erreur(s)
+          </p>
         </>
       )}
       <div className="center">
-        <Link to="/" className="button">Dashboard</Link>
+        <Link to="/" className="button">Arrêter</Link>
       </div>
     </main>
   );

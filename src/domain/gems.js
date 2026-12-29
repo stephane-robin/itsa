@@ -10,6 +10,7 @@ export const QUIZ_FAIL_GEMS = -20; // …sinon -20
 export const WEEK_GEMS = 100; // 7 flammes du lundi au dimanche
 export const MISSED_DAY_GEMS = -10; // jour sans flamme
 // Genres et Compléter : 1 gem par bonne réponse
+// Mots croisés : 10 gems par grille complète (CROSSWORD_GEMS dans domain/crossword.js)
 
 /** Activités qui donnent des gems et allument la flamme du jour. */
 export const ACTIVITY_LABELS = {
@@ -18,6 +19,7 @@ export const ACTIVITY_LABELS = {
   completion: 'Compléter',
   revision: 'Réviser',
   quiz: 'Quiz',
+  crossword: 'Mots croisés',
 };
 
 /** Niveaux, du plus bas au plus haut. Une fois atteint, un niveau ne se perd plus. */

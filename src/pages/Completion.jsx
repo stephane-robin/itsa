@@ -171,7 +171,7 @@ export default function Completion() {
               spellCheck="false"
               lang="de"
             />
-            <button ref={buttonRef} type="submit" className="button">Suivant</button>
+            <button ref={buttonRef} type="submit" className="button">OK</button>
           </div>
         </form>
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
@@ -187,10 +187,10 @@ export default function Completion() {
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
-        Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) correcte(s)
+        {answers.filter((a) => a.ok).length} mot(s) trouvé(s)
       </p>
       <div className="center">
-        <Link to="/" className="button">Dashboard</Link>
+        <Link to="/" className="button">Arrêter</Link>
       </div>
     </main>
   );

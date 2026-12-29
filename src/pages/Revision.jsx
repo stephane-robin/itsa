@@ -71,7 +71,7 @@ export default function Revision() {
       <div className="bas-revision">
         <button className="button" onClick={load}>Nouvelle série</button>
       
-        <Link to="/" className="button">Dashboard</Link>
+        <Link to="/" className="button">Accueil</Link>
       </div>
     </main>
   );
