@@ -29,15 +29,20 @@ describe('webcam', () => {
     urls: { detail: `https://www.windy.com/webcams/${id}` }, ...extra,
   });
 
-  it('adresse : autour de Berlin, les plus populaires, avec images et liens', () => {
-    const url = decodeURIComponent(webcamsUrl());
-    expect(url).toContain('nearby=52.52,13.405,15');
+  it('adresse : les webcams choisies, avec images, liens, position et direct', () => {
+    const url = decodeURIComponent(webcamsUrl(['11', '22']));
+    expect(url).toContain('webcamIds=11,22');
     expect(url).toContain('include=images,urls,location,player');
-    expect(url).toContain('sortKey=popularity');
+    expect(url).not.toContain('nearby');
   });
-  it('plus grande image, liée à la page de la webcam', () => {
-    const [w] = parseWebcams({ webcams: [cam(1)] }, now);
-    expect(w).toMatchObject({ src: 'p1', width: 400, height: 224, link: 'https://www.windy.com/webcams/1' });
+  it('plus grande image, liée à la page de la webcam, avec la ville et la position', () => {
+    const [w] = parseWebcams({ webcams: [cam(1, {
+      location: { city: 'Nürnberg', latitude: 49.458, longitude: 11.076 },
+    })] }, now, ['1']);
+    expect(w).toMatchObject({
+      id: '1', src: 'p1', width: 400, height: 224, link: 'https://www.windy.com/webcams/1',
+      city: 'Nürnberg', latitude: 49.458, longitude: 11.076,
+    });
   });
   it('ignore les webcams inactives, sans image ou pas à jour', () => {
     const list = parseWebcams({ webcams: [
@@ -45,30 +50,27 @@ describe('webcam', () => {
       cam(2, { images: { current: {} } }),
       cam(3, { lastUpdatedOn: '2026-12-28T10:00:00.000Z' }), // plus de 24 h
       cam(4),
-    ] }, now);
-    expect(list.map((w) => w.id)).toEqual([4]);
+    ] }, now, ['1', '2', '3', '4']);
+    expect(list.map((w) => w.id)).toEqual(['4']);
   });
-  it('une webcam par jour parmi les 5 plus populaires', () => {
-    const list = parseWebcams({ webcams: [1, 2, 3, 4, 5, 6, 7].map((id) => cam(id)) }, now);
-    const a = pickWebcam(list, new Date(2026, 11, 30, 8));
-    const b = pickWebcam(list, new Date(2026, 11, 30, 22));
-    expect(a).toBe(b);
-    expect([1, 2, 3, 4, 5]).toContain(a.id);
+  it("ordre de priorité de la liste, quel que soit l'ordre de la réponse", () => {
+    const list = parseWebcams({ webcams: [cam(22), cam(11)] }, now, ['11', '22']);
+    expect(pickWebcam(list).id).toBe('11');
+    // la première est hors service : la webcam de secours prend le relais
+    const backup = parseWebcams({ webcams: [cam(22), cam(11, { status: 'inactive' })] }, now, ['11', '22']);
+    expect(pickWebcam(backup).id).toBe('22');
     expect(pickWebcam([])).toBeNull();
   });
-  it('lecteur : le direct en priorité, sinon le timelapse du jour', () => {
-    const [live, day, none] = parseWebcams({ webcams: [
+  it('direct seulement, jamais le timelapse du jour', () => {
+    const [live, day] = parseWebcams({ webcams: [
       cam(1, { player: { day: 'd1', live: 'l1' } }),
       cam(2, { player: { day: 'd2' } }),
-      cam(3),
-    ] }, now);
-    expect(live).toMatchObject({ player: 'l1', isLive: true });
-    expect(day).toMatchObject({ player: 'd2', isLive: false });
-    expect(none.player).toBeNull();
+    ] }, now, ['1', '2']);
+    expect(live.live).toBe('l1');
+    expect(day.live).toBeNull();
   });
-  it('les webcams avec lecteur passent avant les autres', () => {
-    const list = parseWebcams({ webcams: [cam(1), cam(2, { player: { day: 'd2' } })] }, now);
-    expect(pickWebcam(list).id).toBe(2);
+  it('météo aux coordonnées données', () => {
+    expect(weatherUrl(49.458, 11.076)).toContain('latitude=49.458&longitude=11.076');
   });
   it("heure de l'image à l'heure de Berlin", () => {
     expect(formatUpdated(new Date('2026-12-30T19:50:00Z'))).toBe('20:50');

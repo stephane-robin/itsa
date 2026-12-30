@@ -1,5 +1,5 @@
 // =====================================================================
-// Berlin : image d'une webcam (Windy) et météo actuelle (Open-Meteo)
+// Carte « … aujourd'hui » : image actuelle d'une webcam (Windy) et météo du même lieu (Open-Meteo)
 // Logique pure : testable sans réseau.
 // =====================================================================
 
@@ -8,27 +8,24 @@ export const WEATHER_REFRESH_MS = 15 * 60 * 1000; // Open-Meteo actualise ses do
 
 // ----- webcam (Windy Webcams API) ----------------------------------------
 
-export const WEBCAM_RADIUS_KM = 15; // webcams à moins de 15 km du centre de Berlin
+/**
+ * Webcams choisies à la main, par ordre de priorité : la première disponible est affichée,
+ * les suivantes servent de secours. L'identifiant est le nombre à la fin de l'adresse
+ * de la webcam sur windy.com (…/webcams/1232544627).
+ */
+export const WEBCAM_IDS = [
+  '1232544627', // Nuremberg : château impérial, Sinwellturm, Luginsland
+  '1793913194', // Nuremberg : Theresienstraße (secours)
+];
 export const WEBCAM_REFRESH_MS = 9 * 60 * 1000; // les liens d'image gratuits expirent après 10 min
 export const FRESH_HOURS = 24; // une webcam dont l'image a plus de 24 h est ignorée
 const SIZE_ORDER = ['preview', 'thumbnail', 'icon']; // de la plus grande à la plus petite
 
-/** Numéro du jour (calendrier local) : change à minuit. */
-export function dayIndex(date = new Date()) {
-  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-}
-
-/**
- * Adresse de l'API : les webcams les plus regardées autour de Berlin,
- * avec leurs images, leurs liens et leur position.
- */
-export function webcamsUrl() {
+/** Adresse de l'API : les webcams choisies, avec image, liens, position et lecteur direct. */
+export function webcamsUrl(ids = WEBCAM_IDS) {
   const params = new URLSearchParams({
-    nearby: `${BERLIN.latitude},${BERLIN.longitude},${WEBCAM_RADIUS_KM}`,
+    webcamIds: ids.join(','),
     include: 'images,urls,location,player',
-    sortKey: 'popularity',
-    sortDirection: 'desc',
-    limit: '20',
     lang: 'de',
   });
   return `https://api.windy.com/webcams/api/v3/webcams?${params}`;
@@ -47,38 +44,38 @@ function bestImage(images) {
 }
 
 /**
- * Webcams utilisables : actives, avec une image, et mise à jour depuis moins de 24 h.
- * L'ordre de popularité de l'API est conservé.
+ * Webcams utilisables, dans l'ordre de priorité de WEBCAM_IDS :
+ * actives, avec une image, et mise à jour depuis moins de 24 h.
  */
-export function parseWebcams(json, now = new Date()) {
+export function parseWebcams(json, now = new Date(), ids = WEBCAM_IDS) {
+  const rank = (id) => {
+    const i = ids.indexOf(String(id));
+    return i === -1 ? ids.length : i;
+  };
   return (json?.webcams ?? [])
     .map((w) => {
       const image = bestImage(w.images);
       const updated = w.lastUpdatedOn ? new Date(w.lastUpdatedOn) : null;
       if (!image || w.status !== 'active' || !updated) return null;
       return {
-        id: w.webcamId,
+        id: String(w.webcamId),
         title: w.title,
         ...image,
         updated,
         link: w.urls?.detail ?? `https://www.windy.com/webcams/${w.webcamId}`,
-        // lecteur intégré de Windy (iframe) : le direct s'il existe, sinon le timelapse du jour
-        player: w.player?.live ?? w.player?.day ?? null,
-        isLive: Boolean(w.player?.live),
+        city: w.location?.city ?? null,
+        latitude: w.location?.latitude ?? null,
+        longitude: w.location?.longitude ?? null,
+        live: w.player?.live ?? null, // direct seulement : jamais le timelapse
       };
     })
-    .filter((w) => w && now - w.updated <= FRESH_HOURS * 3600 * 1000);
+    .filter((w) => w && now - w.updated <= FRESH_HOURS * 3600 * 1000)
+    .sort((a, b) => rank(a.id) - rank(b.id));
 }
 
-/**
- * Webcam affichée : une des 5 plus populaires, différente chaque jour.
- * Celles qui ont un lecteur intégré passent en priorité (affichage en grand).
- */
-export function pickWebcam(webcams, date = new Date()) {
-  if (!webcams.length) return null;
-  const withPlayer = webcams.filter((w) => w.player);
-  const top = (withPlayer.length ? withPlayer : webcams).slice(0, 5);
-  return top[dayIndex(date) % top.length];
+/** Webcam affichée : la première disponible dans l'ordre de priorité. */
+export function pickWebcam(webcams) {
+  return webcams[0] ?? null;
 }
 
 /** Heure de la dernière image, à l'heure de Berlin : "21:40". */
@@ -88,10 +85,11 @@ export function formatUpdated(date) {
 
 // ----- météo ------------------------------------------------------------
 
-export function weatherUrl() {
+/** Météo actuelle à un endroit (par défaut : Berlin). */
+export function weatherUrl(latitude = BERLIN.latitude, longitude = BERLIN.longitude) {
   const params = new URLSearchParams({
-    latitude: String(BERLIN.latitude),
-    longitude: String(BERLIN.longitude),
+    latitude: String(latitude),
+    longitude: String(longitude),
     current: 'temperature_2m,weather_code,is_day',
     timezone: 'Europe/Berlin',
   });
