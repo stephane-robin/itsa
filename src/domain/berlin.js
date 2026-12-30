@@ -14,8 +14,8 @@ export const WEATHER_REFRESH_MS = 15 * 60 * 1000; // Open-Meteo actualise ses do
  * de la webcam sur windy.com (…/webcams/1232544627).
  */
 export const WEBCAM_IDS = [
-  '1666966383', // Berlin : Brandenburger Tor
-  '1230040809', // Berlin : Tegeler See, vue vers le sud-est (secours)
+  '1232544627', // Nuremberg : château impérial, Sinwellturm, Luginsland
+  '1793913194', // Nuremberg : Theresienstraße (secours)
 ];
 export const WEBCAM_REFRESH_MS = 9 * 60 * 1000; // les liens d'image gratuits expirent après 10 min
 export const FRESH_HOURS = 24; // une webcam dont l'image a plus de 24 h est ignorée
