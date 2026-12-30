@@ -1,122 +1,132 @@
 import { useEffect, useState } from 'react';
 import {
-  landmarkOfDay, commonsSearchUrl, parseCommons, pickOfDay,
-  weatherUrl, parseWeather, WEATHER_REFRESH_MS, toDayKey,
+  webcamsUrl, parseWebcams, pickWebcam, formatUpdated, WEBCAM_REFRESH_MS,
+  weatherUrl, parseWeather, WEATHER_REFRESH_MS,
 } from '../domain/berlin.js';
 import WeatherIcon from './WeatherIcon.jsx';
 
-const CACHE_KEY = 'itsa-berlin-photo';
+// Clé gratuite de l'API Windy Webcams (fichier .env en local, variables d'environnement sur Vercel)
+const WINDY_KEY = import.meta.env.VITE_WINDY_KEY;
 
-/** Lecture / écriture du cache du navigateur, sans planter si le stockage est indisponible. */
-function readCache() {
-  try {
-    return JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null');
-  } catch {
-    return null;
-  }
-}
-function writeCache(value) {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(value));
-  } catch {
-    /* stockage indisponible : on recharge simplement la photo à chaque visite */
-  }
+/** Webcam de Berlin à afficher. Renvoie null si aucune n'est disponible. */
+async function fetchWebcam() {
+  const res = await fetch(webcamsUrl(), { headers: { 'x-windy-api-key': WINDY_KEY } });
+  if (!res.ok) throw new Error(`Windy ${res.status}`);
+  return pickWebcam(parseWebcams(await res.json()));
 }
 
-/** Photo de Berlin du jour : un lieu touristique différent chaque jour. */
-async function fetchPhotoOfDay() {
-  const today = toDayKey();
-  const cached = readCache();
-  if (cached?.day === today && cached.photo) return cached.photo;
-
-  const landmark = landmarkOfDay();
-  let images = parseCommons(await (await fetch(commonsSearchUrl(landmark.query))).json());
-  if (!images.length) {
-    // pas de photo "de qualité" pour ce lieu : on élargit la recherche
-    images = parseCommons(await (await fetch(commonsSearchUrl(landmark.query, { quality: false }))).json());
-  }
-  const image = pickOfDay(images);
-  if (!image) return null;
-  const photo = { ...image, label: landmark.label };
-  writeCache({ day: today, photo });
-  return photo;
-}
-
-/**
- * Carte "Berlin heute" : photo touristique du jour + météo actuelle à Berlin.
- * La photo change chaque jour ; la météo est actualisée toutes les 15 minutes.
- */
-export default function BerlinCard() {
-  const [photo, setPhoto] = useState(null);
-  const [photoError, setPhotoError] = useState(false);
-  const [weather, setWeather] = useState(null);
-
+/** Répète une tâche à intervalle régulier tant que le composant est affiché. */
+function useRepeating(task, delay, enabled = true) {
   useEffect(() => {
+    if (!enabled) return undefined;
     let alive = true;
-    fetchPhotoOfDay()
-      .then((p) => alive && (p ? setPhoto(p) : setPhotoError(true)))
-      .catch(() => alive && setPhotoError(true));
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    let alive = true;
-    async function load() {
-      try {
-        const w = parseWeather(await (await fetch(weatherUrl())).json());
-        if (alive && w) setWeather(w);
-      } catch {
-        /* hors ligne ou service indisponible : on garde la dernière météo affichée */
-      }
-    }
-    load();
-    const timer = setInterval(load, WEATHER_REFRESH_MS);
+    const run = () => task(() => alive);
+    run();
+    const timer = setInterval(run, delay);
     return () => {
       alive = false;
       clearInterval(timer);
     };
-  }, []);
+  }, [task, delay, enabled]);
+}
 
-  if (photoError && !weather) return null; // rien à montrer (hors ligne par exemple)
+const loadWebcamTask = (setWebcam, setFailed) => async (isAlive) => {
+  try {
+    const w = await fetchWebcam();
+    if (!isAlive()) return;
+    if (w) {
+      // même webcam : on ne remplace que l'image (nouveau jeton), le lecteur n'est pas rechargé
+      setWebcam((old) => (old && old.id === w.id && old.player === w.player ? { ...old, ...w } : w));
+    } else setFailed(true);
+  } catch {
+    if (isAlive()) setFailed(true);
+  }
+};
+
+const loadWeatherTask = (setWeather) => async (isAlive) => {
+  try {
+    const w = parseWeather(await (await fetch(weatherUrl())).json());
+    if (isAlive() && w) setWeather(w);
+  } catch {
+    /* hors ligne ou service indisponible : on garde la dernière météo affichée */
+  }
+};
+
+/**
+ * Carte "Berlin aujourd'hui" : lecteur Windy d'une webcam de Berlin, en grand,
+ * avec le lieu et la météo actuelle en dessous.
+ * Le lecteur montre le direct quand la webcam en propose un, sinon le timelapse du jour.
+ * Sans lecteur disponible, la petite image de la webcam est affichée à la place.
+ */
+export default function BerlinCard() {
+  const [webcam, setWebcam] = useState(null);
+  const [webcamFailed, setWebcamFailed] = useState(!WINDY_KEY);
+  const [weather, setWeather] = useState(null);
+
+  const [webcamTask] = useState(() => loadWebcamTask(setWebcam, setWebcamFailed));
+  const [weatherTask] = useState(() => loadWeatherTask(setWeather));
+  useRepeating(webcamTask, WEBCAM_REFRESH_MS, Boolean(WINDY_KEY));
+  useRepeating(weatherTask, WEATHER_REFRESH_MS);
+
+  if (webcamFailed && !weather) return null; // rien à montrer (hors ligne par exemple)
 
   return (
     <section className="berlin-card">
       <h2 className="card-title">Berlin aujourd'hui</h2>
       <div className="berlin-media">
-        {photo ? (
-          <img src={photo.src} alt={`Berlin : ${photo.label}`} className="berlin-photo" loading="lazy" />
-        ) : (
-          <div className="berlin-photo berlin-placeholder" />
-        )}
-        {photo && <span className="berlin-place">{photo.label}</span>}
-        {weather && (
-          <div className="berlin-weather" title={weather.label}>
-            <WeatherIcon kind={weather.kind} size={44} />
-            <div>
-              <span className="berlin-temp">{weather.temperature}°C</span>
-              <span className="berlin-sky">{weather.label}</span>
-            </div>
+        {webcam?.player && (
+          <div className="berlin-player">
+            <iframe
+              src={webcam.player}
+              title={`Webcam Berlin : ${webcam.title}`}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
         )}
+
+        {webcam && !webcam.player && (
+          // pas de lecteur : petite image, à sa taille d'origine et reliée à Windy (conditions d'utilisation)
+          <a href={webcam.link} target="_blank" rel="noreferrer" className="berlin-webcam">
+            <img
+              src={webcam.src}
+              width={webcam.width ?? undefined}
+              height={webcam.height ?? undefined}
+              alt={`Webcam Berlin : ${webcam.title}`}
+              className="berlin-photo"
+            />
+          </a>
+        )}
+
+        {!webcam && !webcamFailed && <div className="berlin-player berlin-placeholder" />}
+
+        <div className="berlin-info">
+          {webcam && (
+            <p className="berlin-place">
+              {webcam.title}
+              <span className={`berlin-live ${webcam.isLive ? 'is-live' : ''}`}>
+                {webcam.isLive ? '● Live' : `Timelapse · ${formatUpdated(webcam.updated)}`}
+              </span>
+            </p>
+          )}
+          {weather && (
+            <div className="berlin-weather" title={weather.label}>
+              <WeatherIcon kind={weather.kind} size={48} />
+              <div>
+                <span className="berlin-temp">{weather.temperature}°C</span>
+                <span className="berlin-sky">{weather.label}</span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
       <p className="berlin-credit">
-        {photo && (
+        {webcam && (
           <>
-            photo :{' '}
-            <a href={photo.page} target="_blank" rel="noreferrer">{photo.author}</a>
-            {photo.license && (
-              <>
-                {' · '}
-                {photo.licenseUrl ? (
-                  <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
-                ) : (
-                  photo.license
-                )}
-              </>
-            )}
-            {' · Wikimedia Commons · '}
+            webcam :{' '}
+            <a href={webcam.link} target="_blank" rel="noreferrer">Windy.com</a>
+            {' · '}
           </>
         )}
         météo : <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>

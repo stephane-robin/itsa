@@ -786,46 +786,59 @@ input.cw-wrong { border-color: var(--ko); outline-color: var(--ko); background: 
 }
 
 
-/* === BERLIN HEUTE : PHOTO DU JOUR ET METEO ======================== */
+/* === BERLIN AUJOURD'HUI : WEBCAM ET METEO ========================= */
 
 .berlin-card { margin-top: 30px; display: grid; gap: 8px; }
-.berlin-media {
-  position: relative;
+.berlin-media {                  /* lecteur en grand, puis lieu et météo en dessous */
+  display: grid;
+  gap: 12px;
+  padding: 12px;
   border-radius: var(--radius);
-  overflow: hidden;
+  background: var(--blanc);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-.berlin-photo { display: block; width: 100%; height: 300px; object-fit: cover; }
+.berlin-player {                 /* lecteur Windy sur toute la largeur, format 16:9 */
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1f1d1a;
+}
+.berlin-player iframe { display: block; width: 100%; height: 100%; border: 0; }
 .berlin-placeholder { background: linear-gradient(120deg, #e9eef0, #f6f7f8); }
-.berlin-place {                  /* nom du lieu, en haut à gauche */
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  padding: 4px 12px;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 0.9rem;
+.berlin-webcam {                 /* image seule (sans lecteur) : jamais agrandie (règle Windy) */
+  justify-self: center;
+  display: block;
+  line-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
 }
-.berlin-weather {                /* pastille météo, en bas à droite */
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
+.berlin-photo { display: block; max-width: 100%; height: auto; }
+.berlin-info {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px 6px 8px;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 6px;
 }
+.berlin-place { margin: 0; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.berlin-live {
+  padding: 1px 8px;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.berlin-live.is-live { background: var(--ko); }   /* rouge seulement pour le vrai direct */
+.berlin-weather { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .berlin-weather > div { display: grid; line-height: 1.15; }
-.berlin-temp { font-size: 1.4rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.berlin-sky { font-size: 0.8rem; }
+.berlin-temp { font-size: 1.6rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.berlin-sky { font-size: 0.85rem; }
 .berlin-credit { margin: 0; font-size: 0.75rem; text-align: right; }
 .berlin-credit a { color: var(--muted); }
 @media (max-width: 600px) {
-  .berlin-photo { height: 200px; }
-  .berlin-temp { font-size: 1.15rem; }
+  .berlin-media { padding: 8px; }
+  .berlin-temp { font-size: 1.3rem; }
 }

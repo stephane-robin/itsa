@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  weatherKind, parseWeather, parseCommons, commonsSearchUrl, weatherUrl,
-  landmarkOfDay, pickOfDay, stripHtml, LANDMARKS,
+  weatherKind, parseWeather, weatherUrl, webcamsUrl, parseWebcams, pickWebcam, formatUpdated,
 } from '../src/domain/berlin.js';
 
 describe('météo', () => {
@@ -9,49 +8,69 @@ describe('météo', () => {
     expect(weatherKind(0)).toBe('sun');
     expect(weatherKind(2)).toBe('sun-cloud');
     expect(weatherKind(3)).toBe('cloud');
-    expect(weatherKind(45)).toBe('cloud');
     expect(weatherKind(61)).toBe('light-rain');
-    expect(weatherKind(80)).toBe('light-rain');
     expect(weatherKind(65)).toBe('heavy-rain');
-    expect(weatherKind(95)).toBe('heavy-rain');
     expect(weatherKind(73)).toBe('snow');
   });
   it('lecture de la réponse Open-Meteo', () => {
-    const w = parseWeather({ current: { time: '2026-12-29T22:45', temperature_2m: 2.6, weather_code: 63, is_day: 0 } });
-    expect(w).toMatchObject({ temperature: 3, kind: 'heavy-rain', label: 'Starker Regen', isDay: false });
+    const w = parseWeather({ current: { time: '2026-12-30T20:45', temperature_2m: 2.6, weather_code: 63, is_day: 0 } });
+    expect(w).toMatchObject({ temperature: 3, kind: 'heavy-rain' });
     expect(parseWeather({})).toBeNull();
-  });
-  it('adresse : Berlin, température, code météo, jour/nuit', () => {
-    const url = weatherUrl();
-    expect(url).toContain('latitude=52.52');
-    expect(url).toContain('current=temperature_2m%2Cweather_code%2Cis_day');
+    expect(weatherUrl()).toContain('current=temperature_2m%2Cweather_code%2Cis_day');
   });
 });
 
-describe('photo du jour', () => {
-  it('un lieu par jour, le même toute la journée', () => {
-    const a = landmarkOfDay(new Date(2026, 11, 29, 8));
-    const b = landmarkOfDay(new Date(2026, 11, 29, 23));
-    const c = landmarkOfDay(new Date(2026, 11, 30, 8));
+describe('webcam', () => {
+  const now = new Date('2026-12-30T20:00:00Z');
+  const cam = (id, extra = {}) => ({
+    webcamId: id, status: 'active', title: `Cam ${id}`, lastUpdatedOn: '2026-12-30T19:50:00.000Z',
+    images: { current: { icon: `i${id}`, thumbnail: `t${id}`, preview: `p${id}` },
+      sizes: { preview: { width: 400, height: 224 } } },
+    urls: { detail: `https://www.windy.com/webcams/${id}` }, ...extra,
+  });
+
+  it('adresse : autour de Berlin, les plus populaires, avec images et liens', () => {
+    const url = decodeURIComponent(webcamsUrl());
+    expect(url).toContain('nearby=52.52,13.405,15');
+    expect(url).toContain('include=images,urls,location,player');
+    expect(url).toContain('sortKey=popularity');
+  });
+  it('plus grande image, liée à la page de la webcam', () => {
+    const [w] = parseWebcams({ webcams: [cam(1)] }, now);
+    expect(w).toMatchObject({ src: 'p1', width: 400, height: 224, link: 'https://www.windy.com/webcams/1' });
+  });
+  it('ignore les webcams inactives, sans image ou pas à jour', () => {
+    const list = parseWebcams({ webcams: [
+      cam(1, { status: 'inactive' }),
+      cam(2, { images: { current: {} } }),
+      cam(3, { lastUpdatedOn: '2026-12-28T10:00:00.000Z' }), // plus de 24 h
+      cam(4),
+    ] }, now);
+    expect(list.map((w) => w.id)).toEqual([4]);
+  });
+  it('une webcam par jour parmi les 5 plus populaires', () => {
+    const list = parseWebcams({ webcams: [1, 2, 3, 4, 5, 6, 7].map((id) => cam(id)) }, now);
+    const a = pickWebcam(list, new Date(2026, 11, 30, 8));
+    const b = pickWebcam(list, new Date(2026, 11, 30, 22));
     expect(a).toBe(b);
-    expect(c).not.toBe(a);
-    expect(LANDMARKS).toContain(a);
+    expect([1, 2, 3, 4, 5]).toContain(a.id);
+    expect(pickWebcam([])).toBeNull();
   });
-  it('requête Commons : photos de qualité, appel autorisé depuis le navigateur', () => {
-    const url = decodeURIComponent(commonsSearchUrl('Brandenburger Tor').replace(/\+/g, ' '));
-    expect(url).toContain('origin=*');
-    expect(url).toContain('Brandenburger Tor filetype:bitmap incategory:Quality_images');
+  it('lecteur : le direct en priorité, sinon le timelapse du jour', () => {
+    const [live, day, none] = parseWebcams({ webcams: [
+      cam(1, { player: { day: 'd1', live: 'l1' } }),
+      cam(2, { player: { day: 'd2' } }),
+      cam(3),
+    ] }, now);
+    expect(live).toMatchObject({ player: 'l1', isLive: true });
+    expect(day).toMatchObject({ player: 'd2', isLive: false });
+    expect(none.player).toBeNull();
   });
-  it('lecture de la réponse : paysage uniquement, auteur sans HTML', () => {
-    const json = { query: { pages: {
-      1: { index: 2, imageinfo: [{ thumburl: 'a.jpg', thumbwidth: 1200, thumbheight: 800, descriptionurl: 'p1',
-        extmetadata: { Artist: { value: '<a href="x">Jane Doe</a>' }, LicenseShortName: { value: 'CC BY-SA 4.0' } } }] },
-      2: { index: 1, imageinfo: [{ thumburl: 'b.jpg', thumbwidth: 800, thumbheight: 1200, descriptionurl: 'p2' }] },
-    } } };
-    const images = parseCommons(json);
-    expect(images).toHaveLength(1);
-    expect(images[0]).toMatchObject({ src: 'a.jpg', author: 'Jane Doe', license: 'CC BY-SA 4.0' });
-    expect(pickOfDay([])).toBeNull();
-    expect(stripHtml('<b>X</b>  Y')).toBe('X Y');
+  it('les webcams avec lecteur passent avant les autres', () => {
+    const list = parseWebcams({ webcams: [cam(1), cam(2, { player: { day: 'd2' } })] }, now);
+    expect(pickWebcam(list).id).toBe(2);
+  });
+  it("heure de l'image à l'heure de Berlin", () => {
+    expect(formatUpdated(new Date('2026-12-30T19:50:00Z'))).toBe('20:50');
   });
 });

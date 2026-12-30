@@ -1,99 +1,89 @@
 // =====================================================================
-// Berlin : photo du jour (Wikimedia Commons) et météo actuelle (Open-Meteo)
+// Berlin : image d'une webcam (Windy) et météo actuelle (Open-Meteo)
 // Logique pure : testable sans réseau.
 // =====================================================================
 
 export const BERLIN = { latitude: 52.52, longitude: 13.405 };
 export const WEATHER_REFRESH_MS = 15 * 60 * 1000; // Open-Meteo actualise ses données toutes les 15 min
 
-/** Lieux touristiques : un par jour, à tour de rôle. */
-export const LANDMARKS = [
-  { query: 'Brandenburger Tor', label: 'Brandenburger Tor' },
-  { query: 'Reichstagsgebäude', label: 'Reichstag' },
-  { query: 'Berliner Fernsehturm', label: 'Fernsehturm' },
-  { query: 'Berliner Dom', label: 'Berliner Dom' },
-  { query: 'Museumsinsel Berlin', label: 'Museumsinsel' },
-  { query: 'East Side Gallery', label: 'East Side Gallery' },
-  { query: 'Gendarmenmarkt', label: 'Gendarmenmarkt' },
-  { query: 'Schloss Charlottenburg', label: 'Schloss Charlottenburg' },
-  { query: 'Potsdamer Platz', label: 'Potsdamer Platz' },
-  { query: 'Siegessäule Berlin', label: 'Siegessäule' },
-  { query: 'Oberbaumbrücke', label: 'Oberbaumbrücke' },
-  { query: 'Rotes Rathaus Berlin', label: 'Rotes Rathaus' },
-  { query: 'Berliner Mauer Bernauer Straße', label: 'Berliner Mauer' },
-  { query: 'Kaiser-Wilhelm-Gedächtniskirche', label: 'Gedächtniskirche' },
-];
+// ----- webcam (Windy Webcams API) ----------------------------------------
 
-/** Jour local au format AAAA-MM-JJ (clé du cache de la photo du jour). */
-export function toDayKey(date = new Date()) {
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${m}-${d}`;
-}
+export const WEBCAM_RADIUS_KM = 15; // webcams à moins de 15 km du centre de Berlin
+export const WEBCAM_REFRESH_MS = 9 * 60 * 1000; // les liens d'image gratuits expirent après 10 min
+export const FRESH_HOURS = 24; // une webcam dont l'image a plus de 24 h est ignorée
+const SIZE_ORDER = ['preview', 'thumbnail', 'icon']; // de la plus grande à la plus petite
 
 /** Numéro du jour (calendrier local) : change à minuit. */
 export function dayIndex(date = new Date()) {
   return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
 }
 
-/** Lieu du jour. */
-export function landmarkOfDay(date = new Date()) {
-  return LANDMARKS[dayIndex(date) % LANDMARKS.length];
+/**
+ * Adresse de l'API : les webcams les plus regardées autour de Berlin,
+ * avec leurs images, leurs liens et leur position.
+ */
+export function webcamsUrl() {
+  const params = new URLSearchParams({
+    nearby: `${BERLIN.latitude},${BERLIN.longitude},${WEBCAM_RADIUS_KM}`,
+    include: 'images,urls,location,player',
+    sortKey: 'popularity',
+    sortDirection: 'desc',
+    limit: '20',
+    lang: 'de',
+  });
+  return `https://api.windy.com/webcams/api/v3/webcams?${params}`;
+}
+
+/** Plus grande image disponible (l'offre gratuite ne fournit que de petites tailles). */
+function bestImage(images) {
+  const current = images?.current ?? {};
+  for (const size of SIZE_ORDER) {
+    if (current[size]) {
+      const dims = images.sizes?.[size] ?? {};
+      return { src: current[size], width: dims.width ?? null, height: dims.height ?? null };
+    }
+  }
+  return null;
 }
 
 /**
- * Adresse de l'API Wikimedia Commons : photos de qualité ("Quality images")
- * du lieu, avec une vignette de 1200 px et les informations d'auteur et de licence.
- * origin=* autorise l'appel depuis le navigateur (CORS).
+ * Webcams utilisables : actives, avec une image, et mise à jour depuis moins de 24 h.
+ * L'ordre de popularité de l'API est conservé.
  */
-export function commonsSearchUrl(query, { quality = true } = {}) {
-  const search = `${query} filetype:bitmap${quality ? ' incategory:Quality_images' : ''}`;
-  const params = new URLSearchParams({
-    action: 'query',
-    format: 'json',
-    origin: '*',
-    generator: 'search',
-    gsrnamespace: '6', // espace "Fichier"
-    gsrsearch: search,
-    gsrlimit: '12',
-    prop: 'imageinfo',
-    iiprop: 'url|extmetadata',
-    iiurlwidth: '1200',
-    iiextmetadatafilter: 'Artist|LicenseShortName|LicenseUrl',
-  });
-  return `https://commons.wikimedia.org/w/api.php?${params}`;
-}
-
-/** Texte sans balises HTML (le nom de l'auteur est souvent un lien). */
-export function stripHtml(html = '') {
-  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-}
-
-/** Extrait les photos utilisables de la réponse de l'API (paysage, avec vignette). */
-export function parseCommons(json) {
-  const pages = Object.values(json?.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
-  return pages
-    .map((p) => {
-      const info = p.imageinfo?.[0];
-      if (!info?.thumburl) return null;
-      const meta = info.extmetadata ?? {};
+export function parseWebcams(json, now = new Date()) {
+  return (json?.webcams ?? [])
+    .map((w) => {
+      const image = bestImage(w.images);
+      const updated = w.lastUpdatedOn ? new Date(w.lastUpdatedOn) : null;
+      if (!image || w.status !== 'active' || !updated) return null;
       return {
-        src: info.thumburl,
-        width: info.thumbwidth,
-        height: info.thumbheight,
-        page: info.descriptionurl,
-        author: stripHtml(meta.Artist?.value) || 'Wikimedia Commons',
-        license: meta.LicenseShortName?.value ?? '',
-        licenseUrl: meta.LicenseUrl?.value ?? '',
+        id: w.webcamId,
+        title: w.title,
+        ...image,
+        updated,
+        link: w.urls?.detail ?? `https://www.windy.com/webcams/${w.webcamId}`,
+        // lecteur intégré de Windy (iframe) : le direct s'il existe, sinon le timelapse du jour
+        player: w.player?.live ?? w.player?.day ?? null,
+        isLive: Boolean(w.player?.live),
       };
     })
-    .filter((img) => img && img.width >= img.height); // format paysage, pour la bannière
+    .filter((w) => w && now - w.updated <= FRESH_HOURS * 3600 * 1000);
 }
 
-/** Photo du jour parmi les résultats (toujours la même toute la journée). */
-export function pickOfDay(images, date = new Date()) {
-  if (!images.length) return null;
-  return images[Math.floor(dayIndex(date) / LANDMARKS.length) % images.length];
+/**
+ * Webcam affichée : une des 5 plus populaires, différente chaque jour.
+ * Celles qui ont un lecteur intégré passent en priorité (affichage en grand).
+ */
+export function pickWebcam(webcams, date = new Date()) {
+  if (!webcams.length) return null;
+  const withPlayer = webcams.filter((w) => w.player);
+  const top = (withPlayer.length ? withPlayer : webcams).slice(0, 5);
+  return top[dayIndex(date) % top.length];
+}
+
+/** Heure de la dernière image, à l'heure de Berlin : "21:40". */
+export function formatUpdated(date) {
+  return new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }).format(date);
 }
 
 // ----- météo ------------------------------------------------------------
