@@ -87,7 +87,7 @@ export default function BerlinCard() {
 
   return (
     <section className="berlin-card">
-      <h2 className="card-title">{city} aujourd'hui</h2>
+      <h2 className="card-title center ligne">Nuremberg aujourd'hui</h2>
       <div className={`berlin-media ${webcam && !webcam.live ? 'has-photo' : ''}`}>
         {webcam?.live && (
           <div className="berlin-player">
@@ -119,7 +119,6 @@ export default function BerlinCard() {
         <div className="berlin-info">
           {webcam && (
             <div className="berlin-place">
-              <span>{webcam.title}</span>
               <span className={`berlin-live ${webcam.live ? 'is-live' : ''}`}>
                 {webcam.live ? '● Live' : `Image de ${formatUpdated(webcam.updated)}`}
               </span>
@@ -133,11 +132,6 @@ export default function BerlinCard() {
                 <span className="berlin-sky">{weather.label}</span>
               </div>
             </div>
-          )}
-          {webcam && (
-            <a href={webcam.link} target="_blank" rel="noreferrer" className="berlin-more">
-              Voir sur Windy ›
-            </a>
           )}
         </div>
       </div>
