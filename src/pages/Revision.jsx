@@ -6,6 +6,7 @@ import RevisionCard from '../components/RevisionCard.jsx';
 import WeekFlames from '../components/WeekFlames.jsx';
 import { useGems } from '../context/GemsContext.jsx';
 import { REVISION_GEMS } from '../domain/gems.js';
+import { useWordSelection } from '../hooks/useWordSelection.js';
 
 export default function Revision() {
   const [words, setWords] = useState(null);
@@ -14,13 +15,16 @@ export default function Revision() {
   const [seen, setSeen] = useState(new Set()); // cartes déjà retournées dans cette série
   const completedRound = useRef(null);
   const { finishActivity } = useGems();
+  const { isSelected, toggle, reset, canEdit } = useWordSelection();
 
   async function load() {
     setWords(null);
     setError(null);
     setSeen(new Set());
     try {
-      setWords(pickRandom(await listWords(), REVISION_SIZE));
+      const all = await listWords();
+      reset(all);
+      setWords(pickRandom(all, REVISION_SIZE));
       setRound((r) => r + 1);
     } catch (e) {
       setError(e.message);
@@ -53,6 +57,11 @@ export default function Revision() {
         <p className="muted center">
           <i>Clique sur un mot pour voir sa traduction</i>
         </p>
+        {canEdit && (
+          <p className="muted center">
+            <i>☆ sur une carte retournée : ajouter le mot à ma sélection</i>
+          </p>
+        )}
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>
@@ -63,7 +72,13 @@ export default function Revision() {
       {words && (
         <div className="rev-grid">
           {words.map((w) => (
-            <RevisionCard key={`${round}-${w.id}`} word={w} onFirstFlip={handleFirstFlip} />
+            <RevisionCard
+              key={`${round}-${w.id}`}
+              word={w}
+              onFirstFlip={handleFirstFlip}
+              selected={isSelected(w.id)}
+              onToggle={canEdit ? toggle : undefined}
+            />
           ))}
         </div>
       )}

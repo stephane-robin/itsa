@@ -84,7 +84,7 @@ export default function Dashboard() {
           </span>
         </Link>
         {/* MA LISTE */}
-        <Link to="/croises" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+        <Link to="/selection" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
             <img src="/imgQuiz6.webp" alt="révision" className="big-image" />
           </span>

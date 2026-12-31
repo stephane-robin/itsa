@@ -166,8 +166,9 @@ export function GemsProvider({ children }) {
       levelShown,
       closeLevel: () => setLevelShown(null),
       finishActivity,
+      notify: pushToast, // toast libre : notify('ok' | 'error', 'texte')
     };
-  }, [events, levels, toasts, levelShown, finishActivity]);
+  }, [events, levels, toasts, levelShown, finishActivity, pushToast]);
 
   return <GemsContext.Provider value={value}>{children}</GemsContext.Provider>;
 }

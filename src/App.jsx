@@ -9,6 +9,7 @@ import Training from './pages/Training.jsx';
 import Genres from './pages/Genres.jsx';
 import Completion from './pages/Completion.jsx';
 import Croises from './pages/Croises.jsx';
+import Selection from './pages/Selection.jsx';
 import Footer from './components/Footer.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import Login from './pages/Login.jsx';
@@ -46,6 +47,7 @@ export default function App() {
           <Route path="/genres" element={<Genres />} />
           <Route path="/ausfuellen" element={<Completion />} />
           <Route path="/croises" element={<Croises />} />
+          <Route path="/selection" element={<Selection />} />
           <Route path="*" element={<Navigate to="/" replace />} />
           <Route path="/login" element={<Login />} />
         </Routes>

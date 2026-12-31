@@ -1,7 +1,7 @@
 import { supabase, unwrap } from './supabase.js';
 import { parseGerman, cleanSpaces, formatGerman } from '../domain/gender.js';
 
-const COLUMNS = 'id, french, german, article, gender, color, created_at, updated_at';
+const COLUMNS = 'id, french, german, article, gender, color, selected, created_at, updated_at';
 
 /** Erreur levée quand le mot français existe déjà dans le dictionnaire. */
 export class DuplicateWordError extends Error {
@@ -71,4 +71,10 @@ export async function addWord({ french, german }) {
   if (isUniqueViolation(error)) throw new DuplicateWordError(null);
   if (error) throw new Error(error.message);
   return data;
+}
+
+/** Ajoute (true) ou retire (false) un mot de "Ma sélection". Réservé à l'utilisateur connecté. */
+export async function setSelected(id, selected) {
+  const { error } = await supabase.from('words').update({ selected }).eq('id', id);
+  if (error) throw new Error(error.message);
 }

@@ -4,7 +4,7 @@
 
 // --- barème commun à toutes les activités -----------------------------
 export const TRAINING_GEMS_PER_ROUND = 5; // Relier : 5 par tour, moins 1 par erreur
-export const REVISION_GEMS = 5; // Réviser : toutes les cartes retournées
+export const REVISION_GEMS = 5; // Réviser et Ma sélection : toutes les cartes retournées
 export const QUIZ_MIN_CORRECT = 30; // Quiz : à partir de 30 bonnes réponses…
 export const QUIZ_FAIL_GEMS = -20; // …sinon -20
 export const WEEK_GEMS = 100; // 7 flammes du lundi au dimanche
@@ -18,6 +18,7 @@ export const ACTIVITY_LABELS = {
   genres: 'Genres',
   completion: 'Compléter',
   revision: 'Réviser',
+  selection: 'Ma sélection',
   quiz: 'Quiz',
   crossword: 'Mots croisés',
 };

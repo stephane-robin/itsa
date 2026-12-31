@@ -12,11 +12,28 @@ import { quizGems } from '../domain/gems.js';
 import GenderPill from '../components/GenderPill.jsx';
 import { celebrationFor } from '../domain/celebration.js';
 import { launchConfetti, launchFireworks } from '../components/celebrate.js';
+import { useWordSelection } from '../hooks/useWordSelection.js';
+
+/** Étoile ☆ / ★ : ajoute le mot à "Ma sélection" (ou l'en retire). */
+function StarButton({ word, selected, onToggle }) {
+  return (
+    <button
+      type="button"
+      className={`quiz-star ${selected ? 'on' : ''}`}
+      onClick={() => onToggle(word)}
+      aria-pressed={selected}
+      title={selected ? 'Dans ma sélection' : 'Ajouter à ma sélection'}
+    >
+      {selected ? '★ Dans ma sélection' : '☆ À revoir'}
+    </button>
+  );
+}
 
 export default function Quiz() {
   const { refresh, global } = useStats();
   const { user } = useAuth();
   const { finishActivity } = useGems();
+  const { isSelected, toggle, reset, canEdit } = useWordSelection();
   const [questions, setQuestions] = useState(null);
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
@@ -37,6 +54,7 @@ export default function Quiz() {
     setInput('');
     try {
       const words = await listWords();
+      reset(words);
       setQuestions(pickRandom(words, QUIZ_SIZE));
     } catch (e) {
       setError(e.message);
@@ -137,6 +155,7 @@ export default function Quiz() {
                   <span>{word.french}</span>
                   <span className="given">{given || '(vide)'}</span>
                   <GenderPill word={word} size="m" />
+                  {canEdit && <StarButton word={word} selected={isSelected(word.id)} onToggle={toggle} />}
                 </li>
               ))}
             </ul>
@@ -182,6 +201,16 @@ export default function Quiz() {
             <div className="feedback-row">
               <GenderPill word={word} />
               <span>{feedback.ok ? '✓ Réponse juste' : '✗ Réponse fausse'}</span>
+              {canEdit && (
+                <StarButton
+                  word={word}
+                  selected={isSelected(word.id)}
+                  onToggle={(w) => {
+                    toggle(w);
+                    buttonRef.current?.focus(); // Entrée passe toujours à la question suivante
+                  }}
+                />
+              )}
             </div>
           )}
         </div>
