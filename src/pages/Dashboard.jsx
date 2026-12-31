@@ -4,7 +4,6 @@ import WordForm from '../components/WordForm.jsx';
 import { useStats } from '../context/StatsContext.jsx';
 import { QUIZ_SIZE, REVISION_SIZE } from '../domain/quiz.js';
 import { formatGermanDate } from '../domain/dates.js';
-import WordLookup from '../components/WordLookup.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import FlagBrush from '../components/FlagBrush.jsx';
 import WeekFlames from '../components/WeekFlames.jsx';
@@ -32,7 +31,7 @@ export default function Dashboard() {
         {/* RELIER */}
         <Link to="/training" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz7.webp" alt="entrainement" className="big-image" />
+            <img src="/imgQuiz1.webp" alt="entrainement" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Relier</span>
@@ -43,7 +42,7 @@ export default function Dashboard() {
         {/* GENRES */}
         <Link to="/genres" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz12.webp" alt="quiz" className="big-image" />
+            <img src="/imgQuiz2.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Genres</span>
@@ -54,7 +53,7 @@ export default function Dashboard() {
         {/* COMPLETER */}
         <Link to="/ausfuellen" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz8.webp" alt="quiz" className="big-image" />
+            <img src="/imgQuiz3.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Compléter</span>
@@ -65,7 +64,7 @@ export default function Dashboard() {
         {/* REVISION */}
         <Link to="/revision" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz9.webp" alt="révision" className="big-image" />
+            <img src="/imgQuiz4.webp" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Réviser</span>
@@ -76,18 +75,29 @@ export default function Dashboard() {
         {/* CROISES */}
         <Link to="/croises" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz11.webp" alt="révision" className="big-image" />
+            <img src="/imgQuiz5.webp" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Mots croisés</span>
-            <span className="big-sub">10 Kreuzworträtsel zum Lösen </span>
+            <span className="big-sub">10 Kreuzworträtsel zum Lösen.</span>
             <span className="big-sub"><i>10 mots croisés à trouver</i></span>
+          </span>
+        </Link>
+        {/* MA LISTE */}
+        <Link to="/croises" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
+          <span className="big-media">
+            <img src="/imgQuiz6.webp" alt="révision" className="big-image" />
+          </span>
+          <span className="big-body">
+            <span className="big-title">Ma liste</span>
+            <span className="big-sub">Meine Wortsammlung.</span>
+            <span className="big-sub"><i>Ma sélection de mots.</i></span>
           </span>
         </Link>
         {/* QUIZ */}
         <Link to="/quiz" className={`big-button ${empty ? 'disabled' : ''}`} aria-disabled={empty}>
           <span className="big-media">
-            <img src="/imgQuiz10.webp" alt="quiz" className="big-image" />
+            <img src="/imgQuiz7.webp" alt="quiz" className="big-image" />
           </span>
           <span className="big-body">
             <span className="big-title">Quiz</span>
@@ -98,9 +108,8 @@ export default function Dashboard() {
       </section>
       <div className="brush-wrap">
         <FlagBrush />
-        <WordLookup />
+        <WordForm />
       </div>      
-      <WordForm />
       <BerlinCard />
       {empty && <p className="muted center">Ajoute ton premier mot pour débloquer le quiz et la révision.</p>}
     </main>

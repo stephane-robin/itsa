@@ -60,7 +60,7 @@ export default function Footer() {
         <img src="/symbole.png" alt="S.Robin" className="logo-icon" />
         S. Robin
       </p>
-      <p className="pied pied-music">
+      <p className="pied">
         <button
           type="button"
           className={`music-toggle ${playing ? 'on' : ''}`}
@@ -71,7 +71,10 @@ export default function Footer() {
         >
           <SpeakerIcon on={playing} />
         </button>
-        Musique de Jonas Blakewood par Pixabay
+        Musique : Jonas Blakewood - Pixabay
+      </p>
+      <p className="pied">
+        Illustration originale : Kinjal's Click - Unsplash
       </p>
       {/* loop : la musique (45 s) recommence en boucle ; preload="none" : rien n'est téléchargé avant le premier clic */}
       <audio ref={audioRef} src={MUSIC_SRC} loop preload="none" />

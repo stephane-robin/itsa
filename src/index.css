@@ -695,7 +695,6 @@ body { overflow-x: clip; } /* evite le defilement horizontale */
 }
 
 /* === MUSIQUE D'AMBIANCE (footer) === */
-.pied-music { display: flex; justify-content: center; align-items: center; gap: 8px; }
 .music-toggle {
   display: grid;
   place-items: center;

@@ -112,12 +112,12 @@ export function weatherKind(code) {
 }
 
 export const WEATHER_LABELS = {
-  sun: 'Sonnig',
-  'sun-cloud': 'Teilweise bewölkt',
-  cloud: 'Bewölkt',
-  'light-rain': 'Leichter Regen',
-  'heavy-rain': 'Starker Regen',
-  snow: 'Schnee',
+  sun: 'Ensoleillé',
+  'sun-cloud': 'Partiellemnt ensoleillé',
+  cloud: 'Couvert',
+  'light-rain': 'Légère pluie',
+  'heavy-rain': 'Pluie forte',
+  snow: 'Neige',
 };
 
 /** Extrait la météo actuelle de la réponse Open-Meteo. */
