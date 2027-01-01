@@ -55,7 +55,7 @@ export default function Revision() {
           Clique sur un mot pour voir sa traduction.
         </p>
         <p className="center">
-          Clique sur l'☆ d'une carte retournée pour l'ajouter à ta sélection.
+          Clique sur l'☆ d'une carte pour ajouter le mot à ta sélection.
         </p>
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />

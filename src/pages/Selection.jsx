@@ -10,8 +10,8 @@ import { useWordSelection } from '../hooks/useWordSelection.js';
 /**
  * Ma sélection de mots : comme Réviser, mais avec les mots marqués ★ pendant un quiz
  * ou une révision (tous, quel que soit leur nombre). Moins de 10 mots : la série est
- * complétée au hasard. "✓ Acquis" retire un mot de la sélection ; la carte reste
- * visible (grisée) jusqu'à la série suivante, pour pouvoir annuler.
+ * complétée au hasard. Cliquer sur l'étoile ★ retire un mot de la sélection (☆) ;
+ * la carte reste affichée jusqu'à la série suivante, pour pouvoir l'y remettre.
  */
 export default function Selection() {
   const [words, setWords] = useState(null);
@@ -88,7 +88,6 @@ export default function Selection() {
               onFirstFlip={handleFirstFlip}
               selected={isSelected(w.id)}
               onToggle={canEdit ? toggle : undefined}
-              variant={original.has(w.id) ? 'acquired' : 'star'}
             />
           ))}
         </div>

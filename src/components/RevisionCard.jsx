@@ -6,11 +6,10 @@ import GenderPill from './GenderPill.jsx';
  * recto = mot français, verso = traduction allemande dans sa pastille de couleur.
  * Un nouveau clic la retourne à nouveau vers la question.
  *
- * Bouton facultatif (onToggle) pour "Ma sélection" :
- * - variant "star"     : ☆ / ★ sur le verso, pour ajouter un mot important à la sélection
- * - variant "acquired" : "✓ Acquis" pour retirer le mot de la sélection ("↶ Remettre" pour annuler)
+ * Étoile facultative (onToggle) pour "Ma sélection", visible sur les deux faces :
+ * ★ pleine = le mot est dans la sélection, ☆ vide = il n'y est pas. Un clic l'ajoute ou l'en retire.
  */
-export default function RevisionCard({ word, onFirstFlip, selected = false, onToggle, variant = 'star' }) {
+export default function RevisionCard({ word, onFirstFlip, selected = false, onToggle }) {
   const [flipped, setFlipped] = useState(false);
   const [seen, setSeen] = useState(false);
 
@@ -22,12 +21,8 @@ export default function RevisionCard({ word, onFirstFlip, selected = false, onTo
     }
   }
 
-  const acquired = variant === 'acquired';
-  const showMark = onToggle && (acquired || flipped);
-  const removed = acquired && !selected;
-
   return (
-    <div className={`rev-wrap ${acquired && onToggle ? 'with-badge' : ''} ${removed ? 'removed' : ''}`}>
+    <div className={`rev-wrap ${onToggle ? 'with-star' : ''}`}>
       <button
         type="button"
         className={`rev-card ${flipped ? 'flipped' : ''}`}
@@ -47,17 +42,8 @@ export default function RevisionCard({ word, onFirstFlip, selected = false, onTo
         </span>
       </button>
 
-      {showMark && acquired && (
-        <button
-          type="button"
-          className="rev-mark rev-acquired"
-          onClick={() => onToggle(word)}
-          title={selected ? 'Mot acquis : le retirer de ma sélection' : 'Remettre dans ma sélection'}
-        >
-          {selected ? '✓ Acquis' : '↶ Remettre'}
-        </button>
-      )}
-      {showMark && !acquired && (
+      {/* à côté de la carte et non dedans (un bouton ne peut pas contenir un bouton) : reste visible quand elle se retourne */}
+      {onToggle && (
         <button
           type="button"
           className={`rev-mark rev-star ${selected ? 'on' : ''}`}
