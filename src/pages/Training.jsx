@@ -165,7 +165,7 @@ export default function Training() {
         </>
       )}
       <div className="center">
-        <Link to="/" className="button">Arrêter</Link>
+        <Link to="/" className="button">{finished ? 'Accueil' : 'Arrêter'}</Link>
       </div>
     </main>
   );
