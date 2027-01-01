@@ -24,7 +24,7 @@ function StarButton({ word, selected, onToggle }) {
       aria-pressed={selected}
       title={selected ? 'Dans ma sélection' : 'Ajouter à ma sélection'}
     >
-      {selected ? '★ Dans ma sélection' : '☆ À revoir'}
+      {selected ? '★ sélectionné' : '☆ à revoir'}
     </button>
   );
 }
@@ -148,14 +148,12 @@ export default function Quiz() {
         </section>
         {mistakes.length > 0 && (
           <section className="card">
-            <h2 className="card-title">Noch einmal ansehen</h2>
             <ul className="mistakes">
               {mistakes.map(({ word, given }) => (
                 <li key={word.id}>
                   <span>{word.french}</span>
                   <span className="given">{given || '(vide)'}</span>
                   <GenderPill word={word} size="m" />
-                  {canEdit && <StarButton word={word} selected={isSelected(word.id)} onToggle={toggle} />}
                 </li>
               ))}
             </ul>
