@@ -438,7 +438,6 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
 .rev-wrap.removed .rev-card { opacity: 0.4; }   /* retiré : grisé jusqu'à la série suivante */
 .rev-wrap.removed .rev-acquired { border-color: var(--muted); color: var(--muted); }
 .rev-mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.selection-count { font-weight: 600; color: var(--ink); }
 
 .quiz-star {                                    /* ☆ À revoir, dans le quiz */
   font: inherit;

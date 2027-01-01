@@ -131,8 +131,7 @@ export default function Training() {
     <main className="page training">
       <div>
         <h2 className="card-title center ligne">Relier</h2>
-        <p className="muted center">Verbinde jedes französische Wort mit seiner deutschen Übersetzung.</p>
-        <p className="muted center"><i>Relie chaque mot français à sa traduction allemande.</i></p>
+        <p className="muted center">Relie chaque mot français à sa traduction allemande. Les mots français se trouvent sur la colonne de gauche.</p>
       </div>
       <div className="lunettes">
         <img src="/lunettes.webp" alt="entrainement" className="image" />

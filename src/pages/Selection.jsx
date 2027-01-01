@@ -61,18 +61,17 @@ export default function Selection() {
     <main className="page revision">
       <div>
         <h2 className="card-title center ligne">Ma sélection</h2>
-        <p className="muted center">Klicke auf ein Wort, um seine Übersetzung zu sehen.</p>
-        <p className="muted center">
-          <i>Clique sur un mot pour voir sa traduction</i>
-        </p>
         {words && (
-          <p className="center selection-count">
+          <p className="center">
             {count === 0
               ? 'Ta sélection est vide : marque des mots avec ☆ pendant un quiz ou une révision.'
-              : `${count} mot${count > 1 ? 's' : ''} dans ta sélection`}
+              : `Voici ta sélection personnelle qui comprend ${count} mot${count > 1 ? 's' : ''}`}
             {count > 0 && fillers > 0 && ` · complétée par ${fillers} mot${fillers > 1 ? 's' : ''} au hasard (minimum ${SELECTION_MIN})`}
           </p>
         )}
+        <p className="muted center">
+          Clique sur un mot pour voir sa traduction allemande. Tu peux désélectionner ce mot de ta liste.
+        </p>
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>

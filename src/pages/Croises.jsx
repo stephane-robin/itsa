@@ -122,8 +122,7 @@ export default function Croises() {
     <main className="page croises">
       <div>
         <h2 className="card-title center ligne">Mots croisés</h2>
-        <p className="muted center">Finde die Kreuzworträtsel.</p>
-        <p className="muted center"><i>Trouve les mots croisés.</i></p>
+        <p className="muted center">Trouve les mots croisés allemands à partir de leur traduction française.</p>
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>

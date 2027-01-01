@@ -51,17 +51,12 @@ export default function Revision() {
     <main className="page revision">
       <div>
         <h2 className="card-title center ligne">Réviser</h2>
-        <p className="muted center">
-          Klicke auf ein Wort, um seine Übersetzung zu sehen.
+        <p className="center">
+          Clique sur un mot pour voir sa traduction.
         </p>
-        <p className="muted center">
-          <i>Clique sur un mot pour voir sa traduction</i>
+        <p className="center">
+          Clique sur l'☆ d'une carte retournée pour l'ajouter à ta sélection.
         </p>
-        {canEdit && (
-          <p className="muted center">
-            <i>☆ sur une carte retournée : ajouter le mot à ma sélection</i>
-          </p>
-        )}
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>

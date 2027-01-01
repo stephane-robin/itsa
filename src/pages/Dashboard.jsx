@@ -75,7 +75,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Mots croisés</span>
-            <span className="big-sub">10 mots croisés à trouver</span>
+            <span className="big-sub">10 mots croisés</span>
           </span>
         </Link>
         {/* MA LISTE */}
@@ -84,8 +84,8 @@ export default function Dashboard() {
             <img src="/imgQuiz6.webp" alt="révision" className="big-image" />
           </span>
           <span className="big-body">
-            <span className="big-title">Ma liste</span>
-            <span className="big-sub">Ma sélection de mots.</span>
+            <span className="big-title">Ma sélection</span>
+            <span className="big-sub">Mon choix de mots.</span>
           </span>
         </Link>
         {/* QUIZ */}

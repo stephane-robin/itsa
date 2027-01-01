@@ -35,7 +35,7 @@ export function useWordSelection() {
     update((s) => (on ? s.add(word.id) : s.delete(word.id))); // affichage immédiat
     try {
       await setSelected(word.id, on);
-      notify('ok', on ? `★ « ${word.french} » ajouté à ta sélection` : `« ${word.french} » retiré de ta sélection`);
+      notify('ok', on ? `★ ajouté à ta sélection` : `retiré de ta sélection`);
     } catch (e) {
       update((s) => (on ? s.delete(word.id) : s.add(word.id))); // on annule
       notify('error', `Sélection : ${e.message}`);

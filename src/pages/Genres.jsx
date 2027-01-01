@@ -122,8 +122,7 @@ export default function Genres() {
     <main className="page genres">
       <div>
         <h2 className="card-title center ligne">Genres</h2>
-        <p className="muted center">Bestimme das Geschlecht jedes Wortes.</p>
-        <p className="muted center"><i>Trouve le genre de chacun des mots.</i></p>
+        <p className="muted center">Trouve le genre de chacun des mots allemands.</p>
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>

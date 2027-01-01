@@ -147,8 +147,7 @@ export default function Completion() {
     <main className="page completion">
       <div>
         <h2 className="card-title center ligne">Compléter</h2>
-        <p className="muted center">Ergänze die Wörter.</p>
-        <p className="muted center"><i>Complète les mots.</i></p>
+        <p className="muted center">Complète les mots en allemand à partir de leurs traductions françaises.</p>
         <div className="lunettes">
           <img src="/lunettes.webp" alt="entrainement" className="image" />
         </div>
