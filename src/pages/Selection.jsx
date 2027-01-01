@@ -94,7 +94,6 @@ export default function Selection() {
       )}
 
       <div className="bas-revision">
-        <button className="button" onClick={load}>Nouvelle série</button>
         <Link to="/" className="button">Accueil</Link>
       </div>
     </main>

@@ -153,12 +153,6 @@ export default function Training() {
               {round.german.map((w) => renderCell('de', w))}
             </div>
           </div>
-          {roundDone && !finished && <p className="center match-done">✓ Tour terminé !</p>}
-          {finished && (
-            <p className="center match-done">
-              ✓ Fertig! {rounds.reduce((n, r) => n + r.french.length, 0)} Paare gefunden, {mistakes} Fehler.
-            </p>
-          )}
           <div className="progress" aria-label={`Runde ${roundIndex + 1} von ${rounds.length}`}>
             <div
               className="progress-bar"
