@@ -134,7 +134,7 @@ code { background: #efeae0; padding: 1px 5px; border-radius: 4px; }
   line-height: 1.35;
   margin: 0 0 8px;
 }
-.phrase-fr { margin: 0; font-style:italic; }
+.phrase-fr { margin: 0;font-style:italic; }
 .phrase{margin:20px 0px 30px 0px;}
 .ligne {
   border-bottom: 1px solid var(--accent);
@@ -314,7 +314,7 @@ input::placeholder { color: #b8b2a7; opacity: 1; }
 .quiz-answer input { font-size: 1rem; }
 .feedback { 
   display: flex;
-  justify-content: space-between;
+  justify-content:flex-start;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;

@@ -138,7 +138,7 @@ export default function Quiz() {
     return (
       <main className="page quiz-result">
         <section className="center">
-          <h2 className="card-title">Ergebnis</h2>
+          <h2 className="card-title">Résultats</h2>
           <p className={`score ${score >= 80 ? 'good' : score >= 60 ? 'mid' : 'low'}`}>{formatPercent(score)}</p>
           <p className="muted">
             {correct} réponses justes sur {answers.length}
@@ -162,8 +162,8 @@ export default function Quiz() {
           </section>
         )}
         <div className="row row-center">
-          <button className="button" onClick={start}>Neues Quiz</button>
-          <Link to="/" className="button">Dashboard</Link>
+          <button className="button" onClick={start}>Nouveau Quiz</button>
+          <Link to="/" className="button">Accueil</Link>
         </div>
       </main>
     );
@@ -177,9 +177,14 @@ export default function Quiz() {
       <div className="center">
         <img src="/interrogation3.png" alt="point d'interrogation" className="image" />
       </div>
+
+      {/* question */}
       <section className="quiz-card">
-        <form onSubmit={handleSubmit} className="quiz-answer">   
-          <p className="quiz-fr">{word.french}</p>  
+        <form onSubmit={handleSubmit} className="quiz-answer">  
+          <div className="feedback"> 
+            <p className="quiz-fr">{word.french}</p>  
+            {feedback && (<GenderPill word={word} />)}
+          </div>
           <div className="quiz-head">
           <input
             ref={inputRef}
@@ -195,11 +200,11 @@ export default function Quiz() {
           <button ref={buttonRef} type="submit" className="button">OK</button>
           </div>
         </form>
-        {/* zone toujours présente : la page ne saute pas quand la réponse s'affiche */}
+
+        {/* zone toujours presente : la page ne saute pas quand la reponse s'affiche */}
         <div className={`feedback ${feedback ? (feedback.ok ? 'ok' : 'ko') : ''}`} aria-live="polite">
           {feedback && (
             <div className="feedback-row">
-              <GenderPill word={word} />
               <span>{feedback.ok ? '✓ Réponse juste' : '✗ Réponse fausse'}</span>
               {canEdit && (
                 <StarButton
@@ -207,7 +212,7 @@ export default function Quiz() {
                   selected={isSelected(word.id)}
                   onToggle={(w) => {
                     toggle(w);
-                    buttonRef.current?.focus(); // Entrée passe toujours à la question suivante
+                    buttonRef.current?.focus(); // OK passe a la question suivante
                   }}
                 />
               )}
@@ -215,12 +220,15 @@ export default function Quiz() {
           )}
         </div>
       </section>
+
+      {/* barre de progression */}
       <div className="progress" aria-label={`Question ${index + 1} sur ${questions.length}`}>
         <div className="progress-bar" style={{ width: `${progress}%` }} />
       </div>
       <p className="muted">
         Question {index + 1} / {questions.length} · {answers.filter((a) => a.ok).length} réponse(s) juste(s)
       </p>
+      
       <div className="center">
         <Link to="/" className="button">Arrêter</Link>
       </div>

@@ -35,8 +35,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Relier</span>
-            <span className="big-sub">{REVISION_SIZE} Wörter zum Verbinden</span>
-            <span className="big-sub"><i>{REVISION_SIZE} mots à relier</i></span>
+            <span className="big-sub">{REVISION_SIZE} mots à relier</span>
           </span>
         </Link>
         {/* GENRES */}
@@ -46,8 +45,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Genres</span>
-            <span className="big-sub">{QUIZ_SIZE} Geschlechter zu finden</span>
-            <span className="big-sub"><i>{REVISION_SIZE} genres à trouver</i></span>
+            <span className="big-sub">{REVISION_SIZE} genres à trouver</span>
           </span>
         </Link>
         {/* COMPLETER */}
@@ -57,8 +55,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Compléter</span>
-            <span className="big-sub">{QUIZ_SIZE} Wörter zum Ausfüllen</span>
-            <span className="big-sub"><i>{REVISION_SIZE} mots à compléter</i></span>
+            <span className="big-sub">{REVISION_SIZE} mots à compléter</span>
           </span>
         </Link>
         {/* REVISION */}
@@ -68,8 +65,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Réviser</span>
-            <span className="big-sub">{REVISION_SIZE} Wörter zum Umdrehen</span>
-            <span className="big-sub"><i>{REVISION_SIZE} mots à retourner</i></span>
+            <span className="big-sub">{REVISION_SIZE} mots à retourner</span>
           </span>
         </Link>
         {/* CROISES */}
@@ -79,8 +75,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Mots croisés</span>
-            <span className="big-sub">10 Kreuzworträtsel zum Lösen.</span>
-            <span className="big-sub"><i>10 mots croisés à trouver</i></span>
+            <span className="big-sub">10 mots croisés à trouver</span>
           </span>
         </Link>
         {/* MA LISTE */}
@@ -90,8 +85,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Ma liste</span>
-            <span className="big-sub">Meine Wortsammlung.</span>
-            <span className="big-sub"><i>Ma sélection de mots.</i></span>
+            <span className="big-sub">Ma sélection de mots.</span>
           </span>
         </Link>
         {/* QUIZ */}
@@ -101,8 +95,7 @@ export default function Dashboard() {
           </span>
           <span className="big-body">
             <span className="big-title">Quiz</span>
-            <span className="big-sub">{QUIZ_SIZE} Wörter zum Übersetzen</span>
-            <span className="big-sub"><i>{REVISION_SIZE} mots à traduire</i></span>
+            <span className="big-sub">{REVISION_SIZE} mots à traduire</span>
           </span>
         </Link>
       </section>
