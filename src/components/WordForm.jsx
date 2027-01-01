@@ -58,9 +58,6 @@ export default function WordForm() {
       <h2 className="card-title">Nouveau mot <span className="premium">premium</span></h2>
       <form className="word-form" onSubmit={handleSubmit}>
         <p className="hint">
-          Beginne bei einem reinen Nomen mit <b>le</b> oder <b>la</b> in Kleinbuchstaben.
-        </p>
-        <p className="hint">
           <i>Pour les noms commence par <b>le</b> ou <b>la</b> en minuscules.</i>
         </p>
         <label>
